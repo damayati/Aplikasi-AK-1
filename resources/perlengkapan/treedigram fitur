@@ -1,0 +1,89 @@
+
+SISTEM INFORMASI AK/I
+│
+├── 1. HALAMAN UTAMA
+│   └── welcome.blade.php
+│
+├── 2. AUTENTIKASI
+│   ├── Login
+│   │   ├── AuthController
+│   │   └── auth/login.blade.php
+│   └── Logout
+│       └── AuthController
+│
+├── 3. PENDAFTARAN AK/I
+│   ├── PendaftaranController
+│   ├── Halaman Pendaftaran
+│   │   ├── index.blade.php
+│   │   ├── step1.blade.php
+│   │   ├── step2.blade.php
+│   │   ├── step3.blade.php
+│   │   ├── step4.blade.php
+│   │   ├── step5.blade.php
+│   │   ├── step6.blade.php
+│   │   ├── konfirmasi.blade.php
+│   │   └── selesai.blade.php
+│   └── Model terkait
+│       ├── PencariKerja
+│       ├── PendidikanPencariKerja
+│       ├── KeahlianPencariKerja
+│       └── DokumenPencariKerja
+│
+├── 4. CEK STATUS PENDAFTARAN
+│   ├── StatusController
+│   ├── Model PencariKerja
+│   ├── Model VerifikasiPencariKerja
+│   └── Views
+│       ├── index.blade.php
+│       ├── hasil.blade.php
+│       └── kartu-pdf.blade.php
+│
+├── 5. HALAMAN ADMIN
+│   ├── Dashboard
+│   │   ├── DashboardController
+│   │   └── dashboard.blade.php
+│   │
+│   ├── Manajemen Pendaftar
+│   │   ├── PendaftarController
+│   │   ├── AkiController
+│   │   └── Views
+│   │       ├── index.blade.php
+│   │       ├── show.blade.php
+│   │       └── dokumen.blade.php
+│   │
+│   ├── Data Master
+│   │   ├── PendidikanController
+│   │   ├── JurusanController
+│   │   ├── KeahlianController
+│   │   ├── AgamaController
+│   │   └── Views masing-masing
+│   │       ├── pendidikan/index.blade.php
+│   │       ├── jurusan/index.blade.php
+│   │       ├── keahlian/index.blade.php
+│   │       └── agama/index.blade.php
+│   │
+│   ├── Manajemen Pengguna
+│   │   ├── UserController
+│   │   └── pengguna/
+│   │       ├── index.blade.php
+│   │       ├── create.blade.php
+│   │       └── edit.blade.php
+│   │
+│   ├── Laporan
+│   │   ├── LaporanController
+│   │   ├── LaporanAkiController
+│   │   └── RekapStatistikController
+│   │
+│   ├── Profil Admin
+│   │   └── ProfilAdminController
+│   │
+│   └── Log Aktivitas
+│       ├── LogAktivitasController
+│       └── ActivityLog
+│
+└── 6. HALAMAN PETUGAS
+    ├── DashboardController
+    ├── ProfilPetugasController
+    └── Views
+        ├── dashboard.blade.php
+        └── profil/index.blade.php

@@ -1,0 +1,38 @@
+
+DATABASE
+│
+├── database.sqlite
+│
+├── factories/
+│   └── UserFactory.php
+│
+├── seeders/
+│   ├── DatabaseSeeder.php
+│   ├── JurusanSeeder.php
+│   └── PendidikanSeeder.php
+│
+└── migrations/
+    ├── 0001_01_01_000000_create_users_table.php
+    ├── 0001_01_01_000001_create_cache_table.php
+    ├── 0001_01_01_000002_create_jobs_table.php
+    ├── 2026_09_02_080830_create_pendidikan_table.php
+    ├── 2026_09_02_080832_create_jurusan_table.php
+    ├── 2026_09_02_080833_create_keahlian_table.php
+    ├── 2026_09_02_080834_create_pencarikerja_table.php
+    ├── 2026_09_02_080836_create_pendidikanpencarikerja_table.php
+    ├── 2026_09_02_080837_create_keahlianpencarikerja_table.php
+    ├── 2026_09_02_080839_create_dokumenpencarikerja_table.php
+    ├── 2026_09_02_080840_add_role_to_users_table.php
+    ├── 2026_09_02_080841_create_verifikasipencarikerja_table.php
+    ├── 2026_09_02_080843_create_perbaikanpencarikerja_table.php
+    ├── 2026_09_02_080844_create_aki_table.php
+    ├── 2026_09_02_080846_create_laporanaki_table.php
+    ├── 2026_09_02_080847_create_pengaturan_table.php
+    ├── 2026_09_02_080848_create_activitylogs_table.php
+    ├── 2026_09_04_034832_make_email_nullable_on_users_table.php
+    ├── 2026_09_18_043139_add_statuspekerjaan_to_pencarikerja_table.php
+    ├── 2026_10_27_051014_tambah_status_menunggu_penerbitan_pada_pencarikerja.php
+    ├── 2026_11_21_083908_create_agama_table.php
+    ├── 2026_11_23_060326_add_role_to_users_table.php
+    ├── 2026_11_24_123350_make_email_nullable_in_users_table.php
+    └── 2026_11_24_134033_add_foto_to_users_table.php

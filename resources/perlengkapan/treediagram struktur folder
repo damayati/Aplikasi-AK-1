@@ -1,0 +1,168 @@
+
+APLIKASI AK1
+│
+├── app/
+│   │
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── AuthController.php
+│   │   │   ├── Controller.php
+│   │   │   ├── PendaftaranController.php
+│   │   │   ├── StatusController.php
+│   │   │   │
+│   │   │   ├── Admin/
+│   │   │   │   ├── AgamaController.php
+│   │   │   │   ├── AkiController.php
+│   │   │   │   ├── DashboardController.php
+│   │   │   │   ├── JurusanController.php
+│   │   │   │   ├── KeahlianController.php
+│   │   │   │   ├── LaporanAkiController.php
+│   │   │   │   ├── LaporanController.php
+│   │   │   │   ├── LogAktivitasController.php
+│   │   │   │   ├── PendaftarController.php
+│   │   │   │   ├── PendidikanController.php
+│   │   │   │   ├── ProfilAdminController.php
+│   │   │   │   ├── RekapStatistikController.php
+│   │   │   │   └── UserController.php
+│   │   │   │
+│   │   │   └── Petugas/
+│   │   │       ├── DashboardController.php
+│   │   │       └── ProfilPetugasController.php
+│   │   │
+│   │   └── Middleware/
+│   │       └── RoleMiddleware.php
+│   │
+│   ├── Models/
+│   │   ├── ActivityLog.php
+│   │   ├── Agama.php
+│   │   ├── Aki.php
+│   │   ├── DokumenPencariKerja.php
+│   │   ├── Jurusan.php
+│   │   ├── Keahlian.php
+│   │   ├── KeahlianPencariKerja.php
+│   │   ├── LaporanAki.php
+│   │   ├── PencariKerja.php
+│   │   ├── Pendidikan.php
+│   │   ├── PendidikanPencariKerja.php
+│   │   ├── Pengaturan.php
+│   │   ├── PerbaikanPencariKerja.php
+│   │   ├── User.php
+│   │   └── VerifikasiPencariKerja.php
+│   │
+│   └── Providers/
+│       └── AppServiceProvider.php
+│
+├── bootstrap/
+│   ├── app.php
+│   ├── providers.php
+│   └── cache/
+│       ├── .gitignore
+│       ├── packages.php
+│       └── services.php
+│
+├── database/
+│   ├── factories/
+│   │   └── UserFactory.php
+│   │
+│   ├── migrations/
+│   │   ├── create_users_table.php
+│   │   ├── create_cache_table.php
+│   │   ├── create_jobs_table.php
+│   │   ├── create_pendidikan_table.php
+│   │   ├── create_jurusan_table.php
+│   │   ├── create_keahlian_table.php
+│   │   ├── create_pencarikerja_table.php
+│   │   ├── create_pendidikanpencarikerja_table.php
+│   │   ├── create_keahlianpencarikerja_table.php
+│   │   ├── create_dokumenpencarikerja_table.php
+│   │   ├── add_role_to_users_table.php
+│   │   ├── create_verifikasipencarikerja_table.php
+│   │   ├── create_perbaikanpencarikerja_table.php
+│   │   ├── create_aki_table.php
+│   │   ├── create_laporanaki_table.php
+│   │   ├── create_pengaturan_table.php
+│   │   ├── create_activitylogs_table.php
+│   │   ├── make_email_nullable_on_users_table.php
+│   │   ├── add_statuspekerjaan_to_pencarikerja_table.php
+│   │   ├── tambah_status_menunggu_penerbitan.php
+│   │   ├── create_agama_table.php
+│   │   ├── add_role_to_users_table.php
+│   │   ├── make_email_nullable_in_users_table.php
+│   │   └── add_foto_to_users_table.php
+│   │
+│   ├── seeders/
+│   │   ├── DatabaseSeeder.php
+│   │   ├── JurusanSeeder.php
+│   │   └── PendidikanSeeder.php
+│   │
+│   └── database.sqlite
+│
+├── resources/
+│   ├── css/
+│   │   └── app.css
+│   │
+│   ├── js/
+│   │   └── app.js
+│   │
+│   └── views/
+│       ├── welcome.blade.php
+│       │
+│       ├── admin/
+│       │   ├── dashboard.blade.php
+│       │   ├── agama/index.blade.php
+│       │   ├── jurusan/index.blade.php
+│       │   ├── keahlian/index.blade.php
+│       │   ├── laporan/index.blade.php
+│       │   ├── laporan-aki/index.blade.php
+│       │   ├── log-aktivitas/index.blade.php
+│       │   ├── pendaftar/
+│       │   │   ├── index.blade.php
+│       │   │   ├── show.blade.php
+│       │   │   └── dokumen.blade.php
+│       │   ├── pendidikan/index.blade.php
+│       │   ├── pengguna/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   └── edit.blade.php
+│       │   ├── profil/index.blade.php
+│       │   └── rekap-statistik/index.blade.php
+│       │
+│       ├── auth/
+│       │   └── login.blade.php
+│       │
+│       ├── layouts/
+│       │   ├── admin.blade.php
+│       │   └── partials/
+│       │       ├── admin-navbar.blade.php
+│       │       └── admin-sidebar.blade.php
+│       │
+│       ├── pendaftaran/
+│       │   ├── index.blade.php
+│       │   ├── step1.blade.php
+│       │   ├── step2.blade.php
+│       │   ├── step3.blade.php
+│       │   ├── step4.blade.php
+│       │   ├── step5.blade.php
+│       │   ├── step6.blade.php
+│       │   ├── konfirmasi.blade.php
+│       │   └── selesai.blade.php
+│       │
+│       ├── petugas/
+│       │   ├── dashboard.blade.php
+│       │   └── profil/index.blade.php
+│       │
+│       └── status/
+│           ├── index.blade.php
+│           ├── hasil.blade.php
+│           └── kartu-pdf.blade.php
+│
+├── routes/
+│   ├── web.php
+│   └── console.php
+│
+├── public/
+├── storage/
+├── tests/
+├── vendor/
+├── composer.json
+└── artisan
