@@ -776,15 +776,30 @@
         }
     }
 
+    .print-report-info {
+        display: none;
+    }
+
     /* =========================================================
-       PRINT
-       Fungsi Cetak Laporan tetap sama
+       PRINT - FORMAT LAPORAN RESMI LANDSCAPE
     ========================================================= */
 
-    @media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
 
+    @media print {
+        html,
         body {
-            background: white !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #fff !important;
+            overflow: visible !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
         }
 
         .no-print,
@@ -792,89 +807,310 @@
         nav,
         header,
         .admin-sidebar,
-        .admin-navbar {
+        .admin-navbar,
+        .pagination-wrapper,
+        .laporan-filter,
+        .cetak-area {
             display: none !important;
         }
 
-        .laporan-page {
+        body,
+        body > div,
+        #app,
+        #app > div,
+        .app,
+        .admin-layout,
+        .admin-wrapper,
+        .admin-container,
+        .main-wrapper,
+        .main-content,
+        .content,
+        .content-area,
+        .content-wrapper,
+        .page-content,
+        main,
+        .container,
+        .container-fluid {
+            display: block !important;
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            margin: 0 !important;
             padding: 0 !important;
+            overflow: visible !important;
+            transform: none !important;
+            flex: none !important;
+            left: auto !important;
+            right: auto !important;
+        }
+
+        .laporan-page,
+        .laporan-card,
+        .table-wrapper {
+            display: block !important;
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            transform: none !important;
+            flex: none !important;
         }
 
         .laporan-card {
-            margin: 0;
-            border: none !important;
+            border: 0 !important;
             border-radius: 0 !important;
             box-shadow: none !important;
-            background: white !important;
+            background: #fff !important;
         }
 
         .laporan-card::before,
-        .laporan-card::after {
+        .laporan-card::after,
+        .laporan-icon,
+        .laporan-header-badge,
+        .table-heading-icon,
+        .table-heading-note {
             display: none !important;
         }
 
+        /* Judul utama seperti dokumen laporan resmi */
         .laporan-header {
-            background: white !important;
-            color: black !important;
-            border-bottom: 2px solid #000;
-            text-align: center;
+            display: block !important;
+            width: 100% !important;
+            margin: 0 0 10px !important;
+            padding: 0 0 9px !important;
+            color: #000 !important;
+            background: #fff !important;
+            border: 0 !important;
+            border-bottom: 1.5px solid #333 !important;
+            text-align: center !important;
+        }
+
+        .laporan-header-inner,
+        .laporan-title-area {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
 
         .laporan-header h2 {
+            margin: 0 0 4px !important;
             color: #000 !important;
+            font-size: 17px !important;
+            font-weight: 800 !important;
+            letter-spacing: .2px !important;
         }
 
         .laporan-header p {
-            color: #333 !important;
+            margin: 0 !important;
+            color: #222 !important;
+            font-size: 9px !important;
+            line-height: 1.35 !important;
         }
 
-        .laporan-icon,
-        .laporan-header-badge {
+        /* Informasi periode dan tanggal cetak */
+        .print-report-info {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 0 9px !important;
+        }
+
+        .print-report-title {
             display: none !important;
+        }
+
+        .print-meta-table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+            table-layout: fixed !important;
+            font-size: 8px !important;
+        }
+
+        .print-meta-table th,
+        .print-meta-table td {
+            padding: 4px 6px !important;
+            border: 1px solid #777 !important;
+            color: #000 !important;
+            background: #fff !important;
+            text-align: left !important;
+            line-height: 1.25 !important;
+        }
+
+        .print-meta-table th {
+            width: 15% !important;
+            font-weight: 700 !important;
+        }
+
+        .print-meta-table td:nth-child(2),
+        .print-meta-table td:nth-child(5) {
+            width: 2% !important;
+            text-align: center !important;
+        }
+
+        .print-meta-table td:nth-child(3),
+        .print-meta-table td:nth-child(6) {
+            width: 18% !important;
+        }
+
+        /* Ringkasan dibuat sederhana, bukan kartu besar */
+        .laporan-summary {
+            display: block !important;
+            margin: 0 0 7px !important;
+            padding: 0 !important;
+        }
+
+        .summary-box {
+            display: block !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 4px 7px !important;
+            border: 1px solid #777 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: #fff !important;
+        }
+
+        .summary-box::after {
+            display: none !important;
+        }
+
+        .summary-box span,
+        .summary-box strong {
+            display: inline !important;
+            margin: 0 !important;
+            color: #000 !important;
+            font-size: 8px !important;
+            font-weight: 700 !important;
+        }
+
+        .summary-box strong {
+            margin-left: 5px !important;
         }
 
         .table-heading {
-            display: none !important;
+            display: block !important;
+            margin: 0 0 5px !important;
+            padding: 0 !important;
+            color: #000 !important;
+            background: #fff !important;
+            border: 0 !important;
+        }
+
+        .table-heading-title {
+            color: #000 !important;
+            font-size: 10px !important;
+            font-weight: 800 !important;
         }
 
         .laporan-table {
-            min-width: 0 !important;
+            display: table !important;
             width: 100% !important;
-            font-size: 9px !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            table-layout: fixed !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            font-size: 8.5px !important;
+        }
+
+        .laporan-table th:nth-child(1),
+        .laporan-table td:nth-child(1) { width: 3%; }
+        .laporan-table th:nth-child(2),
+        .laporan-table td:nth-child(2) { width: 12%; }
+        .laporan-table th:nth-child(3),
+        .laporan-table td:nth-child(3) { width: 12%; }
+        .laporan-table th:nth-child(4),
+        .laporan-table td:nth-child(4) { width: 12%; }
+        .laporan-table th:nth-child(5),
+        .laporan-table td:nth-child(5) { width: 8%; }
+        .laporan-table th:nth-child(6),
+        .laporan-table td:nth-child(6) { width: 7%; }
+        .laporan-table th:nth-child(7),
+        .laporan-table td:nth-child(7) { width: 8%; }
+        .laporan-table th:nth-child(8),
+        .laporan-table td:nth-child(8) { width: 10%; }
+        .laporan-table th:nth-child(9),
+        .laporan-table td:nth-child(9) { width: 10%; }
+        .laporan-table th:nth-child(10),
+        .laporan-table td:nth-child(10) { width: 8%; }
+        .laporan-table th:nth-child(11),
+        .laporan-table td:nth-child(11) { width: 10%; }
+
+        .laporan-table thead {
+            display: table-header-group !important;
+        }
+
+        .laporan-table tbody {
+            display: table-row-group !important;
+        }
+
+        .laporan-table tr {
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
         }
 
         .laporan-table th,
         .laporan-table td {
-            padding: 5px !important;
-            font-size: 9px !important;
-            color: #000 !important;
-            background: white !important;
-            border: 1px solid #999 !important;
+            padding: 6px 5px !important;
+            color: #111 !important;
+            background: #fff !important;
+            border: 1px solid #666 !important;
+            font-size: 8.5px !important;
+            line-height: 1.35 !important;
+            vertical-align: middle !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+            word-break: normal !important;
+        }
+
+        .laporan-table th {
+            background: #e8eee9 !important;
+            font-weight: 800 !important;
+            text-align: center !important;
+        }
+
+        .laporan-table td:nth-child(1),
+        .laporan-table td:nth-child(10) {
+            text-align: center !important;
+        }
+
+        .laporan-table td:nth-child(3) {
+            font-family: Arial, sans-serif !important;
+            font-size: 7px !important;
+            letter-spacing: 0 !important;
         }
 
         .status-label {
-            padding: 2px 4px !important;
-            font-size: 8px !important;
+            display: inline !important;
+            padding: 0 !important;
+            color: #111 !important;
+            background: #fff !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            font-size: 7px !important;
+            font-weight: 600 !important;
+            white-space: normal !important;
+        }
+
+        .status-label::before,
+        .empty-laporan::before {
+            display: none !important;
+        }
+
+        .empty-laporan {
+            padding: 12px !important;
+            text-align: center !important;
+        }
+
+        a {
             color: #000 !important;
-            background: white !important;
-            border: 1px solid #777 !important;
-        }
-
-        .status-label::before {
-            display: none !important;
-        }
-
-        .table-wrapper {
-            overflow: visible !important;
-        }
-
-        .pagination-wrapper {
-            display: none !important;
-        }
-
-        @page {
-            size: landscape;
-            margin: 1cm;
+            text-decoration: none !important;
         }
     }
 </style>
@@ -923,6 +1159,37 @@
 
         </div>
 
+
+        {{-- Informasi laporan khusus cetak --}}
+        <div class="print-report-info">
+            <div class="print-report-title">LAPORAN PENDAFTARAN PENCARI KERJA</div>
+            <table class="print-meta-table">
+                <tr>
+                    <th>Periode Laporan</th>
+                    <td>:</td>
+                    <td>
+                        @if(request('tanggal_mulai') || request('tanggal_selesai'))
+                            {{ request('tanggal_mulai') ?: 'Awal periode' }}
+                            s.d.
+                            {{ request('tanggal_selesai') ?: 'Sekarang' }}
+                        @else
+                            Seluruh Periode
+                        @endif
+                    </td>
+                    <th>Tanggal Cetak</th>
+                    <td>:</td>
+                    <td>{{ now()->format('d-m-Y') }}</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td>:</td>
+                    <td>{{ request('status') ?: 'Semua Status' }}</td>
+                    <th>Jenis Kelamin</th>
+                    <td>:</td>
+                    <td>{{ request('jeniskelamin') ?: 'Semua' }}</td>
+                </tr>
+            </table>
+        </div>
 
         {{-- =====================================================
              FILTER LAPORAN

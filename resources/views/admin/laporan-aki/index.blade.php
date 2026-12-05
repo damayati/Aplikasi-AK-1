@@ -1,193 +1,96 @@
+
 @extends('layouts.admin')
 
 @section('content')
+
 <div class="laporan-aki-page">
 
-    {{-- =====================================================
-         HEADER
-    ====================================================== --}}
+    {{-- HEADER --}}
     <div class="laporan-heading">
-
         <div class="heading-left">
-
-            <div class="heading-icon">
-                ▥
-            </div>
-
+            <div class="heading-icon">▥</div>
             <div>
                 <h2>Laporan Penerbitan AK/I</h2>
-
-                <p>
-                    Rekapitulasi data pencari kerja yang telah menerima AK/I.
-                </p>
+                <p>Rekapitulasi data pencari kerja yang telah menerima AK/I.</p>
             </div>
-
         </div>
 
-        <button
-            type="button"
-            class="btn-cetak"
-            onclick="window.print()"
-        >
-            <span>▤</span>
-            Cetak Laporan
+        <button type="button" class="btn-cetak" onclick="window.print()">
+            <span>▤</span> Cetak Laporan
         </button>
-
     </div>
 
-
-    {{-- =====================================================
-         SUMMARY
-    ====================================================== --}}
+    {{-- SUMMARY --}}
     <div class="laporan-summary">
-
-        <div class="summary-icon">
-            ▥
-        </div>
-
+        <div class="summary-icon">▥</div>
         <div class="summary-content">
-
             <p>Total AK/I Terbit</p>
-
             <h2>{{ $totalAki }}</h2>
-
-            <small>
-                Jumlah data berdasarkan filter tanggal
-            </small>
-
+            <small>Jumlah data berdasarkan filter tanggal</small>
         </div>
-
         <div class="summary-decoration"></div>
-
     </div>
 
-
-    {{-- =====================================================
-         FILTER
-    ====================================================== --}}
-    <div class="laporan-card">
-
+    {{-- FILTER --}}
+    <div class="laporan-card filter-card">
         <div class="laporan-card-heading">
-
             <div class="card-heading-left">
-
-                <div class="mini-icon">
-                    ⚙
-                </div>
-
+                <div class="mini-icon">⚙</div>
                 <div>
-
                     <h3>Filter Laporan</h3>
-
-                    <p>
-                        Pilih rentang tanggal penerbitan AK/I.
-                    </p>
-
+                    <p>Pilih rentang tanggal penerbitan AK/I.</p>
                 </div>
-
             </div>
-
         </div>
 
-
-        <form
-            action="{{ route('admin.laporan-aki.index') }}"
-            method="GET"
-            class="filter-form"
-        >
+        <form action="{{ route('admin.laporan-aki.index') }}"
+              method="GET" class="filter-form">
 
             <div class="filter-field">
-
-                <label>
-                    Tanggal Mulai
-                </label>
-
-                <input
-                    type="date"
-                    name="tanggal_mulai"
-                    value="{{ request('tanggal_mulai') }}"
-                >
-
+                <label>Tanggal Mulai</label>
+                <input type="date" name="tanggal_mulai"
+                       value="{{ request('tanggal_mulai') }}">
             </div>
-
 
             <div class="filter-field">
-
-                <label>
-                    Tanggal Selesai
-                </label>
-
-                <input
-                    type="date"
-                    name="tanggal_selesai"
-                    value="{{ request('tanggal_selesai') }}"
-                >
-
+                <label>Tanggal Selesai</label>
+                <input type="date" name="tanggal_selesai"
+                       value="{{ request('tanggal_selesai') }}">
             </div>
-
 
             <div class="filter-actions">
-
-                <button
-                    type="submit"
-                    class="btn-filter"
-                >
+                <button type="submit" class="btn-filter">
                     Terapkan Filter
                 </button>
 
-                <a
-                    href="{{ route('admin.laporan-aki.index') }}"
-                    class="btn-reset"
-                >
+                <a href="{{ route('admin.laporan-aki.index') }}"
+                   class="btn-reset">
                     Reset
                 </a>
-
             </div>
-
         </form>
-
     </div>
 
-
-    {{-- =====================================================
-         DATA TABLE
-    ====================================================== --}}
-    <div class="laporan-card">
+    {{-- TABEL TAMPILAN APLIKASI --}}
+    <div class="laporan-card data-card">
 
         <div class="laporan-card-heading">
-
             <div class="card-heading-left">
-
-                <div class="mini-icon mini-icon-green">
-                    ✓
-                </div>
-
+                <div class="mini-icon mini-icon-green">✓</div>
                 <div>
-
                     <h3>Data Penerbitan AK/I</h3>
-
-                    <p>
-                        Daftar pencari kerja yang telah diterbitkan AK/I.
-                    </p>
-
+                    <p>Daftar pencari kerja yang telah diterbitkan AK/I.</p>
                 </div>
-
             </div>
-
 
             <span class="jumlah-data">
                 {{ $laporan->total() }} Data
             </span>
-
         </div>
 
-
         <div class="table-container">
-
             <table class="tabel-laporan">
-
                 <thead>
-
                     <tr>
                         <th>No.</th>
                         <th>Nomor Pendaftaran</th>
@@ -197,101 +100,172 @@
                         <th>Tanggal Terbit</th>
                         <th>Status</th>
                     </tr>
-
                 </thead>
 
-
                 <tbody>
-
                     @forelse ($laporan as $index => $aki)
+                        <tr>
+                            <td class="kolom-no">
+                                {{ $laporan->firstItem() + $index }}
+                            </td>
 
+                            <td class="nomor-pendaftaran">
+                                {{ $aki->pencariKerja->nomorpendaftaran ?? '-' }}
+                            </td>
+
+                            <td class="kolom-nik">
+                                {{ $aki->pencariKerja->nik ?? '-' }}
+                            </td>
+
+                            <td class="nama-pendaftar">
+                                {{ $aki->pencariKerja->namalengkap ?? '-' }}
+                            </td>
+
+                            <td class="jenis-kelamin">
+                                {{ $aki->pencariKerja->jeniskelamin ?? '-' }}
+                            </td>
+
+                            <td class="tanggal-terbit">
+                                {{ $aki->tanggalterbit
+                                    ? \Carbon\Carbon::parse($aki->tanggalterbit)->format('d-m-Y')
+                                    : '-' }}
+                            </td>
+
+                            <td>
+                                <span class="status-terbit">
+                                    <span class="status-dot"></span>
+                                    AK/I TERBIT
+                                </span>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="data-kosong">
+                                <div class="empty-icon">▥</div>
+                                <strong>Belum ada data penerbitan AK/I.</strong>
+                                <small>Data akan muncul setelah AK/I diterbitkan.</small>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-area">
+            {{ $laporan->links() }}
+        </div>
+    </div>
+
+
+    {{-- =====================================================
+         KHUSUS CETAK LAPORAN
+         ===================================================== --}}
+    <div class="print-report">
+
+        <div class="print-title">
+            <h2>Laporan Penerbitan AK/I</h2>
+            <p>
+                Rekapitulasi data pencari kerja yang telah menerima
+                Kartu Tanda Bukti Pendaftaran Pencari Kerja (AK/I).
+            </p>
+        </div>
+
+        <table class="print-info">
+            <tbody>
+                <tr>
+                    <th>Periode Laporan</th>
+                    <td>:</td>
+                    <td>
+                        {{ request('tanggal_mulai')
+                            ? \Carbon\Carbon::parse(request('tanggal_mulai'))->format('d-m-Y')
+                            : 'Semua Periode' }}
+                        s.d.
+                        {{ request('tanggal_selesai')
+                            ? \Carbon\Carbon::parse(request('tanggal_selesai'))->format('d-m-Y')
+                            : 'Sekarang' }}
+                    </td>
+
+                    <th>Tanggal Cetak</th>
+                    <td>:</td>
+                    <td>{{ now()->format('d-m-Y') }}</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>:</td>
+                    <td>AK/I Terbit</td>
+
+                    <th>Jenis Kelamin</th>
+                    <td>:</td>
+                    <td>Semua</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="print-total">
+            <tbody>
+                <tr>
+                    <th>Total Data Penerbitan AK/I</th>
+                    <td>{{ $totalAki }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="print-table-heading">Data Penerbitan AK/I</h3>
+
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th class="p-no">NO.</th>
+                    <th class="p-nomor">NOMOR PENDAFTARAN</th>
+                    <th class="p-nik">NIK</th>
+                    <th class="p-nama">NAMA PENCARI KERJA</th>
+                    <th class="p-jk">JENIS KELAMIN</th>
+                    <th class="p-tanggal">TANGGAL TERBIT</th>
+                    <th class="p-status">STATUS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse ($laporan as $index => $aki)
                     <tr>
+                        <td>{{ $laporan->firstItem() + $index }}</td>
 
-                        <td class="kolom-no">
-                            {{ $laporan->firstItem() + $index }}
-                        </td>
-
-
-                        <td class="nomor-pendaftaran">
+                        <td>
                             {{ $aki->pencariKerja->nomorpendaftaran ?? '-' }}
                         </td>
 
-
-                        <td class="kolom-nik">
+                        <td>
                             {{ $aki->pencariKerja->nik ?? '-' }}
                         </td>
 
-
-                        <td class="nama-pendaftar">
+                        <td>
                             {{ $aki->pencariKerja->namalengkap ?? '-' }}
                         </td>
 
-
-                        <td class="jenis-kelamin">
+                        <td>
                             {{ $aki->pencariKerja->jeniskelamin ?? '-' }}
                         </td>
 
-
-                        <td class="tanggal-terbit">
-
+                        <td>
                             {{ $aki->tanggalterbit
                                 ? \Carbon\Carbon::parse($aki->tanggalterbit)->format('d-m-Y')
                                 : '-' }}
-
                         </td>
 
-
-                        <td>
-
-                            <span class="status-terbit">
-                                <span class="status-dot"></span>
-                                AK/I TERBIT
-                            </span>
-
-                        </td>
-
+                        <td><strong>AK/I TERBIT</strong></td>
                     </tr>
-
-                    @empty
-
+                @empty
                     <tr>
-
-                        <td
-                            colspan="7"
-                            class="data-kosong"
-                        >
-                            <div class="empty-icon">
-                                ▥
-                            </div>
-
-                            <strong>
-                                Belum ada data penerbitan AK/I.
-                            </strong>
-
-                            <small>
-                                Data akan muncul setelah AK/I diterbitkan.
-                            </small>
-
-                        </td>
-
+                        <td colspan="7">Belum ada data penerbitan AK/I.</td>
                     </tr>
+                @endforelse
+            </tbody>
+        </table>
 
-                    @endforelse
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-
-        {{-- =====================================================
-             PAGINATION
-        ====================================================== --}}
-        <div class="pagination-area">
-
-            {{ $laporan->links() }}
-
+        <div class="print-footer">
+            <span>Sistem Informasi AK/I</span>
+            <span>Dicetak pada {{ now()->format('d-m-Y') }}</span>
         </div>
 
     </div>
@@ -301,70 +275,36 @@
 
 <style>
 
-/* =========================================================
-   HALAMAN
-========================================================= */
+/* =====================================================
+   TAMPILAN APLIKASI
+===================================================== */
 
 .laporan-aki-page {
-    position: relative;
     padding: 5px 2px 30px;
     color: #25473f;
 }
 
+.laporan-aki-page * {
+    box-sizing: border-box;
+}
 
-/* =========================================================
-   HEADER
-========================================================= */
+/* HEADER */
 
 .laporan-heading {
     position: relative;
     overflow: hidden;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-
     padding: 22px 25px;
     margin-bottom: 20px;
-
     border-radius: 18px;
-
-    background:
-        radial-gradient(
-            circle at 95% 0%,
-            rgba(250,204,21,.16),
-            transparent 25%
-        ),
-        linear-gradient(
-            135deg,
-            #073f33 0%,
-            #0b5b49 55%,
-            #174f45 100%
-        );
-
-    border: 1px solid rgba(255,255,255,.08);
-
-    box-shadow:
-        0 13px 32px rgba(6,52,40,.13);
-}
-
-.laporan-heading::after {
-    content: "";
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    right: -75px;
-    bottom: -100px;
-    border-radius: 50%;
-    background: rgba(250,204,21,.08);
-    pointer-events: none;
+    background: linear-gradient(135deg, #073f33, #0b5b49, #174f45);
+    box-shadow: 0 13px 32px rgba(6,52,40,.13);
 }
 
 .heading-left {
-    position: relative;
-    z-index: 1;
-
     display: flex;
     align-items: center;
     gap: 14px;
@@ -374,265 +314,129 @@
     width: 52px;
     height: 52px;
     min-width: 52px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 15px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #facc15,
-            #fde68a
-        );
-
+    background: linear-gradient(145deg, #facc15, #fde68a);
     color: #174f45;
-
     font-size: 24px;
     font-weight: 900;
-
-    box-shadow:
-        0 7px 17px rgba(250,204,21,.18);
 }
 
 .laporan-heading h2 {
-    position: relative;
-    z-index: 1;
-
+    margin: 0 0 6px;
+    color: white;
     font-size: 21px;
     font-weight: 900;
-
-    margin: 0 0 6px;
-
-    color: #ffffff;
 }
 
 .laporan-heading p {
-    position: relative;
-    z-index: 1;
-
-    color: rgba(255,255,255,.75);
-
-    font-size: 13px;
-    line-height: 1.5;
-
     margin: 0;
+    color: rgba(255,255,255,.8);
+    font-size: 13px;
 }
 
-
-/* =========================================================
-   BUTTON CETAK
-========================================================= */
+/* CETAK BUTTON */
 
 .btn-cetak {
-    position: relative;
-    z-index: 2;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-
-    padding: 11px 16px;
-
-    border: 1px solid rgba(255,255,255,.18);
+    gap: 8px;
+    padding: 12px 17px;
+    border: none;
     border-radius: 10px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #facc15,
-            #eab308
-        );
-
-    color: #243b35;
-
+    background: #facc15;
+    color: #263b32;
     font-size: 12px;
     font-weight: 900;
-
     cursor: pointer;
-
-    box-shadow:
-        0 6px 16px rgba(250,204,21,.17);
-
-    transition:
-        transform .18s ease,
-        box-shadow .18s ease;
+    transition: .2s;
 }
 
 .btn-cetak:hover {
+    background: #eab308;
     transform: translateY(-2px);
-
-    box-shadow:
-        0 10px 21px rgba(250,204,21,.25);
 }
 
-.btn-cetak span {
-    font-size: 15px;
-}
-
-
-/* =========================================================
-   SUMMARY
-========================================================= */
+/* SUMMARY */
 
 .laporan-summary {
     position: relative;
     overflow: hidden;
-
     display: flex;
     align-items: center;
     gap: 16px;
-
     min-height: 100px;
-
     padding: 20px 22px;
-
     margin-bottom: 20px;
-
     border-radius: 16px;
-
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(250,204,21,.14),
-            transparent 27%
-        ),
-        linear-gradient(
-            135deg,
-            #edfaf4,
-            #f8fffb
-        );
-
+    background: linear-gradient(135deg, #edfaf4, #f8fffb);
     border: 1px solid #cde5da;
-
-    box-shadow:
-        0 8px 20px rgba(6,78,59,.07);
-}
-
-.summary-decoration {
-    position: absolute;
-
-    width: 100px;
-    height: 100px;
-
-    right: -30px;
-    bottom: -50px;
-
-    border-radius: 50%;
-
-    background: rgba(16,185,129,.08);
 }
 
 .summary-icon {
-    position: relative;
-    z-index: 1;
-
     width: 54px;
     height: 54px;
     min-width: 54px;
-
     display: flex;
-    align-items: center;
     justify-content: center;
-
+    align-items: center;
     border-radius: 15px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #d9f7e8,
-            #bdf1d5
-        );
-
+    background: #d9f7e8;
     color: #047857;
-
-    border: 1px solid #b8e7d0;
-
     font-size: 24px;
     font-weight: 900;
 }
 
-.summary-content {
-    position: relative;
-    z-index: 1;
-}
-
-.laporan-summary p {
+.summary-content p {
     margin: 0 0 3px;
-
-    color: #587169;
-
     font-size: 12px;
+    color: #587169;
     font-weight: 700;
 }
 
-.laporan-summary h2 {
+.summary-content h2 {
     margin: 0 0 3px;
-
-    color: #047857;
-
     font-size: 30px;
-    line-height: 1.1;
-
+    color: #047857;
     font-weight: 900;
 }
 
-.laporan-summary small {
+.summary-content small {
     color: #789089;
     font-size: 11px;
 }
 
-
-/* =========================================================
-   CARD
-========================================================= */
-
-.laporan-card {
-    position: relative;
-
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ffffff,
-            #fbfffd
-        );
-
-    border: 1px solid #d7e7e0;
-
-    border-radius: 17px;
-
-    margin-bottom: 20px;
-
-    box-shadow:
-        0 9px 24px rgba(6,52,40,.07);
+.summary-decoration {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -30px;
+    bottom: -50px;
+    border-radius: 50%;
+    background: rgba(16,185,129,.08);
 }
 
+/* CARD */
 
-/* =========================================================
-   CARD HEADING
-========================================================= */
+.laporan-card {
+    overflow: hidden;
+    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid #d7e7e0;
+    border-radius: 17px;
+    box-shadow: 0 9px 24px rgba(6,52,40,.07);
+}
 
 .laporan-card-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 15px;
-
     padding: 18px 21px;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(16,185,129,.045),
-            rgba(250,204,21,.045)
-        );
-
+    background: linear-gradient(90deg, #f1faf6, #fffdf3);
     border-bottom: 1px solid #dce9e4;
 }
 
@@ -646,19 +450,12 @@
     width: 35px;
     height: 35px;
     min-width: 35px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 10px;
-
     background: #fff6d8;
     color: #a16207;
-
-    font-size: 15px;
-    font-weight: 900;
-
     border: 1px solid #fde68a;
 }
 
@@ -670,37 +467,25 @@
 
 .laporan-card-heading h3 {
     margin: 0 0 4px;
-
     color: #214b41;
-
     font-size: 15px;
     font-weight: 900;
 }
 
 .laporan-card-heading p {
     margin: 0;
-
     color: #71857f;
-
     font-size: 12px;
-    line-height: 1.5;
 }
 
-
-/* =========================================================
-   FILTER
-========================================================= */
+/* FILTER */
 
 .filter-form {
     display: flex;
     align-items: flex-end;
     gap: 16px;
-
     padding: 20px;
-
     flex-wrap: wrap;
-
-    background: rgba(255,255,255,.75);
 }
 
 .filter-field {
@@ -710,167 +495,79 @@
 
 .filter-field label {
     display: block;
-
     margin-bottom: 7px;
-
     color: #36564e;
-
     font-size: 11px;
     font-weight: 900;
-
     text-transform: uppercase;
-    letter-spacing: .3px;
 }
 
 .filter-field input {
     width: 100%;
     height: 43px;
-
-    box-sizing: border-box;
-
     padding: 8px 12px;
-
     border: 1px solid #d2e2dc;
     border-radius: 10px;
-
-    color: #294a42;
-    background: #ffffff;
-
     outline: none;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    box-shadow:
-        0 3px 8px rgba(15,65,53,.035);
-
-    transition:
-        border-color .18s ease,
-        box-shadow .18s ease;
-}
-
-.filter-field input:hover {
-    border-color: #9acbbd;
+    color: #294a42;
+    background: white;
 }
 
 .filter-field input:focus {
     border-color: #059669;
-
-    box-shadow:
-        0 0 0 3px rgba(16,185,129,.11);
+    box-shadow: 0 0 0 3px rgba(16,185,129,.11);
 }
 
 .filter-actions {
     display: flex;
     gap: 8px;
+}
+
+.btn-filter,
+.btn-reset {
+    height: 43px;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    text-decoration: none;
 }
 
 .btn-filter {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    height: 43px;
-
-    padding: 0 16px;
-
     border: 1px solid #047857;
-    border-radius: 10px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #047857,
-            #059669
-        );
-
+    background: #047857;
     color: white;
-
-    font-size: 12px;
-    font-weight: 900;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 6px 14px rgba(4,120,87,.17);
-
-    transition:
-        transform .18s ease,
-        box-shadow .18s ease;
 }
 
 .btn-filter:hover {
+    background: #059669;
     color: white;
-
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 9px 18px rgba(4,120,87,.24);
 }
 
 .btn-reset {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    height: 43px;
-
-    box-sizing: border-box;
-
-    padding: 0 15px;
-
     border: 1px solid #d3e1dc;
-    border-radius: 10px;
-
     background: #f4f8f6;
-
     color: #526b63;
-
-    font-size: 12px;
-    font-weight: 800;
-
-    text-decoration: none;
-
-    transition:
-        background .18s ease,
-        color .18s ease;
 }
 
-.btn-reset:hover {
-    background: #e8f0ec;
-    color: #214b41;
-}
-
-
-/* =========================================================
-   JUMLAH DATA
-========================================================= */
+/* JUMLAH DATA */
 
 .jumlah-data {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
     padding: 7px 12px;
-
     border-radius: 999px;
-
     background: #fff7d8;
     color: #9a6700;
-
     border: 1px solid #fde68a;
-
     font-size: 11px;
     font-weight: 900;
-
     white-space: nowrap;
 }
 
-
-/* =========================================================
-   TABLE
-========================================================= */
+/* TABEL APLIKASI */
 
 .table-container {
     width: 100%;
@@ -879,63 +576,30 @@
 
 .tabel-laporan {
     width: 100%;
-
     min-width: 980px;
-
     border-collapse: separate;
     border-spacing: 0;
 }
 
 .tabel-laporan th {
-    background:
-        linear-gradient(
-            180deg,
-            #edf9f4,
-            #e4f5ed
-        );
-
+    padding: 14px 13px;
+    background: #e9f7f0;
     color: #214b41;
-
     font-size: 11px;
     font-weight: 900;
-
     text-transform: uppercase;
-    letter-spacing: .3px;
-
-    padding: 14px 13px;
-
     text-align: left;
-
     white-space: nowrap;
-
-    border-top: 1px solid #d1e4dc;
-    border-bottom: 1px solid #c9ded6;
-    border-right: 1px solid #d7e7e0;
-}
-
-.tabel-laporan th:first-child {
-    border-left: 1px solid #d7e7e0;
+    border: 1px solid #d7e7e0;
 }
 
 .tabel-laporan td {
     padding: 14px 13px;
-
-    font-size: 13px;
-
     color: #405b54;
-
+    font-size: 13px;
     border-bottom: 1px solid #dce8e3;
     border-right: 1px solid #e0ebe6;
-
     white-space: nowrap;
-
-    vertical-align: middle;
-
-    background: rgba(255,255,255,.9);
-}
-
-.tabel-laporan td:first-child {
-    border-left: 1px solid #e0ebe6;
 }
 
 .tabel-laporan tbody tr:nth-child(even) td {
@@ -943,184 +607,80 @@
 }
 
 .tabel-laporan tbody tr:hover td {
-    background:
-        linear-gradient(
-            90deg,
-            #effcf6,
-            #fffdf3
-        );
+    background: #effcf6;
 }
 
-
-/* =========================================================
-   KOLOM
-========================================================= */
-
 .kolom-no {
-    width: 55px;
-
     text-align: center;
-
-    color: #71857f !important;
-
     font-weight: 900;
 }
 
 .nomor-pendaftaran {
     color: #047857 !important;
-
-    font-size: 13px !important;
-
-    font-weight: 900 !important;
+    font-weight: 900;
 }
 
 .kolom-nik {
-    color: #29473f !important;
-
     font-family: "Courier New", monospace;
-
-    font-size: 14px !important;
-
-    font-weight: 700 !important;
-
-    letter-spacing: .45px;
+    font-weight: 700;
 }
 
 .nama-pendaftar {
     color: #173c34 !important;
-
-    font-size: 14px !important;
-
-    font-weight: 850 !important;
+    font-weight: 850;
 }
 
 .jenis-kelamin {
-    color: #526b63 !important;
-
-    font-weight: 600 !important;
+    font-weight: 600;
 }
 
 .tanggal-terbit {
-    color: #29473f !important;
-
-    font-size: 14px !important;
-
-    font-weight: 750 !important;
-
-    white-space: nowrap;
+    font-weight: 750;
 }
-
-
-/* =========================================================
-   STATUS
-========================================================= */
 
 .status-terbit {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-
     padding: 7px 11px;
-
     border-radius: 999px;
-
     background: #e7f9ef;
-
     color: #047857;
-
     border: 1px solid #bbf7d0;
-
     font-size: 10px;
     font-weight: 900;
-
-    white-space: nowrap;
 }
 
 .status-dot {
     width: 7px;
     height: 7px;
-
-    min-width: 7px;
-
     border-radius: 50%;
-
     background: #10b981;
-
-    box-shadow:
-        0 0 0 3px rgba(16,185,129,.12);
 }
 
-
-/* =========================================================
-   DATA KOSONG
-========================================================= */
-
 .data-kosong {
-    text-align: center !important;
-
-    padding: 55px 20px !important;
-
-    color: #71857f !important;
-
-    background: #fbfdfc !important;
-
+    padding: 45px 20px !important;
+    text-align: center;
     white-space: normal !important;
 }
 
 .empty-icon {
-    width: 55px;
-    height: 55px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin: 0 auto 10px;
-
-    border-radius: 16px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #e8f8f0,
-            #fff8dc
-        );
-
-    border: 1px solid #d6e7df;
-
+    margin-bottom: 10px;
+    font-size: 25px;
     color: #047857;
-
-    font-size: 23px;
 }
 
-.data-kosong strong {
-    display: block;
-
-    color: #48635b;
-
-    font-size: 13px;
-
-    margin-bottom: 4px;
-}
-
+.data-kosong strong,
 .data-kosong small {
-    color: #8a9a95;
-
-    font-size: 11px;
+    display: block;
 }
 
-
-/* =========================================================
-   PAGINATION
-========================================================= */
+/* PAGINATION */
 
 .pagination-area {
     padding: 17px 20px;
-
     background: #f8fcfa;
-
     border-top: 1px solid #dfeae5;
-
     overflow-x: auto;
 }
 
@@ -1140,67 +700,44 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-width: 36px;
     min-height: 36px;
-
     margin: 2px;
-
     padding: 0 10px;
-
     border: 1px solid #d4e2dc;
-
     border-radius: 9px;
-
     text-decoration: none;
-
     font-size: 12px;
     font-weight: 800;
 }
 
 .pagination-area a {
     color: #17604f;
-
     background: white;
-}
-
-.pagination-area a:hover {
-    color: white;
-
-    background: #047857;
-
-    border-color: #047857;
 }
 
 .pagination-area span {
     color: #7a8d87;
-
     background: #f2f6f4;
 }
 
 .pagination-area span[aria-current="page"] {
     color: white;
-
-    background:
-        linear-gradient(
-            135deg,
-            #047857,
-            #059669
-        );
-
+    background: #047857;
     border-color: #047857;
-
-    box-shadow:
-        0 5px 12px rgba(4,120,87,.18);
 }
 
+/* =====================================================
+   KHUSUS CETAK
+===================================================== */
 
-/* =========================================================
-   RESPONSIVE
-========================================================= */
+.print-report {
+    display: none;
+}
 
-@media (max-width: 850px) {
+/* RESPONSIVE */
 
+@media(max-width:850px) {
     .laporan-heading {
         align-items: flex-start;
         flex-direction: column;
@@ -1218,43 +755,19 @@
     .filter-actions {
         grid-column: span 2;
     }
-
 }
 
-@media (max-width: 600px) {
-
-    .laporan-aki-page {
-        padding: 2px 0 20px;
-    }
-
+@media(max-width:600px) {
     .laporan-heading {
         padding: 18px;
-        border-radius: 15px;
-    }
-
-    .heading-icon {
-        width: 45px;
-        height: 45px;
-        min-width: 45px;
-        border-radius: 13px;
-        font-size: 20px;
     }
 
     .laporan-heading h2 {
         font-size: 17px;
     }
 
-    .laporan-heading p {
-        font-size: 12px;
-    }
-
-    .laporan-summary {
-        padding: 17px;
-    }
-
     .filter-form {
         display: block;
-        padding: 17px;
     }
 
     .filter-field {
@@ -1265,77 +778,267 @@
         width: 100%;
     }
 
-    .btn-filter,
-    .btn-reset {
+    .filter-actions button,
+    .filter-actions a {
         flex: 1;
     }
-
-    .laporan-card-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 16px;
-    }
-
 }
 
-
-/* =========================================================
-   PRINT
-   FUNGSI CETAK TETAP SAMA
-========================================================= */
+/* =====================================================
+   PRINT LANDSCAPE - FULL WIDTH
+===================================================== */
 
 @media print {
 
-    .main-sidebar,
-    .main-header,
-    .main-footer,
-    .admin-sidebar,
-    .admin-navbar,
-    .laporan-heading .btn-cetak,
-    .laporan-card:first-of-type,
-    .pagination-area {
-        display: none !important;
-    }
-
-    .laporan-aki-page {
-        padding: 0;
-    }
-
-    .laporan-card,
-    .laporan-summary {
-        box-shadow: none;
-    }
-
-    .table-container {
-        overflow: visible;
-    }
-
-    .tabel-laporan {
-        min-width: 100%;
-    }
-
-    .tabel-laporan th,
-    .tabel-laporan td {
-        color: #000 !important;
-        background: #fff !important;
-        border: 1px solid #999 !important;
-    }
-
-    .status-terbit {
-        color: #000 !important;
-        background: #fff !important;
-        border: 1px solid #777 !important;
-    }
-
-    .status-dot {
-        display: none;
-    }
-
     @page {
-        size: landscape;
-        margin: 1cm;
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        overflow: visible !important;
+    }
+
+    /* Hilangkan tampilan aplikasi */
+    body * {
+        visibility: hidden !important;
+    }
+
+    /* Tampilkan hanya laporan cetak */
+    .print-report,
+    .print-report * {
+        visibility: visible !important;
+    }
+
+    .print-report {
+        display: block !important;
+
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: white !important;
+        color: #000 !important;
+
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 10px !important;
+    }
+
+    /* JUDUL */
+
+    .print-title {
+        width: 100%;
+        text-align: center;
+        margin: 0 0 16px;
+    }
+
+    .print-title h2 {
+        margin: 0 0 5px;
+        font-size: 19px;
+        font-weight: bold;
+        color: #000;
+    }
+
+    .print-title p {
+        margin: 0;
+        font-size: 10px;
+        color: #000;
+    }
+
+    /* INFORMASI LAPORAN */
+
+    .print-info,
+    .print-total,
+    .print-table {
+        width: 100% !important;
+        max-width: none !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+        margin: 0 !important;
+    }
+
+    .print-info {
+        margin-bottom: 9px !important;
+    }
+
+    .print-info th,
+    .print-info td {
+        border: 1px solid #888 !important;
+        padding: 6px 8px !important;
+        font-size: 9px !important;
+        color: #000 !important;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .print-info th {
+        width: 16%;
+        font-weight: bold;
+    }
+
+    .print-info td:nth-child(2),
+    .print-info td:nth-child(5) {
+        width: 3%;
+        text-align: center;
+    }
+
+    .print-info td:nth-child(3),
+    .print-info td:nth-child(6) {
+        width: 15%;
+    }
+
+    /* TOTAL DATA */
+
+    .print-total {
+        margin-bottom: 12px !important;
+    }
+
+    .print-total th,
+    .print-total td {
+        border: 1px solid #888 !important;
+        padding: 7px 9px !important;
+        font-size: 10px !important;
+        text-align: left;
+        color: #000 !important;
+    }
+
+    .print-total th {
+        width: 85%;
+    }
+
+    .print-total td {
+        font-weight: bold;
+    }
+
+    /* JUDUL TABEL */
+
+    .print-table-heading {
+        margin: 0 0 7px !important;
+        font-size: 12px !important;
+        font-weight: bold !important;
+        color: #000 !important;
+    }
+
+    /* TABEL UTAMA */
+
+    .print-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+    }
+
+    .print-table th,
+    .print-table td {
+        border: 1px solid #777 !important;
+        padding: 9px 7px !important;
+
+        color: #000 !important;
+        background: white !important;
+
+        font-size: 9px !important;
+        line-height: 1.4 !important;
+
+        text-align: center !important;
+        vertical-align: middle !important;
+
+        overflow-wrap: anywhere !important;
+        white-space: normal !important;
+    }
+
+    .print-table th {
+        font-weight: bold !important;
+        background: #f1f1f1 !important;
+    }
+
+    /* PROPORSI LEBAR KOLOM */
+
+    .print-table .p-no {
+        width: 5%;
+    }
+
+    .print-table .p-nomor {
+        width: 17%;
+    }
+
+    .print-table .p-nik {
+        width: 16%;
+    }
+
+    .print-table .p-nama {
+        width: 19%;
+    }
+
+    .print-table .p-jk {
+        width: 13%;
+    }
+
+    .print-table .p-tanggal {
+        width: 15%;
+    }
+
+    .print-table .p-status {
+        width: 15%;
+    }
+
+    .print-table tbody tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .print-table thead {
+        display: table-header-group;
+    }
+
+    /* FOOTER */
+
+    .print-footer {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 15px;
+        padding-top: 7px;
+        border-top: 1px solid #aaa;
+        font-size: 9px;
+        color: #333;
+    }
+
+    /* HINDARI EFEK LAYOUT ADMIN */
+
+    .laporan-aki-page,
+    .print-report {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+    }
+
+    .print-report {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+    }
+
+    /* WARNA TETAP TERBACA */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 }
 
 </style>
+
 @endsection

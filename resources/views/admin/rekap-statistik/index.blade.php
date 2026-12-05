@@ -4,6 +4,7 @@
 
 @php
     $maksimum = max(1, max($dataPendaftaran ?: [0]));
+
     $totalGender = $lakiLaki + $perempuan;
 
     $persenLaki = $totalGender
@@ -13,12 +14,16 @@
     $persenPerempuan = $totalGender
         ? round(($perempuan / $totalGender) * 100)
         : 0;
+
+    $totalEnamBulan = array_sum($dataPendaftaran ?: []);
 @endphp
+
 
 <div class="rekap-page">
 
+
     {{-- =====================================================
-         HEADER
+         HEADER HALAMAN
     ====================================================== --}}
     <div class="rekap-hero">
 
@@ -31,6 +36,7 @@
             </div>
 
             <div>
+
                 <span class="hero-label">
                     DATA & ANALISIS
                 </span>
@@ -42,9 +48,11 @@
                 <p>
                     Ringkasan dan statistik data pendaftaran pencari kerja.
                 </p>
+
             </div>
 
         </div>
+
 
         <button
             type="button"
@@ -58,16 +66,20 @@
     </div>
 
 
+
     {{-- =====================================================
-         STATISTIK
+         KARTU STATISTIK
     ====================================================== --}}
     <div class="statistik-grid">
 
+
+        {{-- TOTAL PENDAFTAR --}}
         <div class="statistik-card total-card">
 
             <div class="card-light"></div>
 
             <div class="statistik-top">
+
                 <div class="statistik-icon total-icon">
                     ▤
                 </div>
@@ -75,10 +87,14 @@
                 <span class="statistik-tag">
                     TOTAL
                 </span>
+
             </div>
 
             <div class="statistik-data">
-                <p>Total Pendaftar</p>
+
+                <p>
+                    Total Pendaftar
+                </p>
 
                 <h2>
                     {{ $totalPendaftar }}
@@ -87,16 +103,20 @@
                 <small>
                     Seluruh data pendaftar
                 </small>
+
             </div>
 
         </div>
 
 
+
+        {{-- AK/I TERBIT --}}
         <div class="statistik-card terbit-card">
 
             <div class="card-light"></div>
 
             <div class="statistik-top">
+
                 <div class="statistik-icon terbit-icon">
                     ✓
                 </div>
@@ -104,10 +124,14 @@
                 <span class="statistik-tag">
                     SELESAI
                 </span>
+
             </div>
 
             <div class="statistik-data">
-                <p>AK/I Terbit</p>
+
+                <p>
+                    AK/I Terbit
+                </p>
 
                 <h2>
                     {{ $totalAki }}
@@ -116,16 +140,20 @@
                 <small>
                     Jumlah AK/I diterbitkan
                 </small>
+
             </div>
 
         </div>
 
 
+
+        {{-- LAKI-LAKI --}}
         <div class="statistik-card laki-card">
 
             <div class="card-light"></div>
 
             <div class="statistik-top">
+
                 <div class="statistik-icon laki-icon">
                     ♂
                 </div>
@@ -133,10 +161,14 @@
                 <span class="statistik-tag">
                     {{ $persenLaki }}%
                 </span>
+
             </div>
 
             <div class="statistik-data">
-                <p>Laki-laki</p>
+
+                <p>
+                    Laki-laki
+                </p>
 
                 <h2>
                     {{ $lakiLaki }}
@@ -145,16 +177,20 @@
                 <small>
                     Pendaftar laki-laki
                 </small>
+
             </div>
 
         </div>
 
 
+
+        {{-- PEREMPUAN --}}
         <div class="statistik-card perempuan-card">
 
             <div class="card-light"></div>
 
             <div class="statistik-top">
+
                 <div class="statistik-icon perempuan-icon">
                     ♀
                 </div>
@@ -162,10 +198,14 @@
                 <span class="statistik-tag">
                     {{ $persenPerempuan }}%
                 </span>
+
             </div>
 
             <div class="statistik-data">
-                <p>Perempuan</p>
+
+                <p>
+                    Perempuan
+                </p>
 
                 <h2>
                     {{ $perempuan }}
@@ -174,6 +214,7 @@
                 <small>
                     Pendaftar perempuan
                 </small>
+
             </div>
 
         </div>
@@ -181,8 +222,9 @@
     </div>
 
 
+
     {{-- =====================================================
-         GRAFIK
+         GRAFIK PENDAFTARAN
     ====================================================== --}}
     <div class="rekap-card grafik-card">
 
@@ -195,6 +237,7 @@
                 </div>
 
                 <div>
+
                     <span class="section-mini-title">
                         TREND DATA
                     </span>
@@ -206,9 +249,11 @@
                     <p>
                         Perkembangan jumlah pendaftar selama 6 bulan terakhir.
                     </p>
+
                 </div>
 
             </div>
+
 
             <span class="label-periode">
                 ● 6 Bulan Terakhir
@@ -220,12 +265,15 @@
         <div class="grafik-area">
 
             <div class="grafik-grid-lines">
+
                 <span></span>
                 <span></span>
                 <span></span>
                 <span></span>
                 <span></span>
+
             </div>
+
 
             <div class="grafik-kolom">
 
@@ -237,19 +285,23 @@
                             {{ $jumlah }}
                         </div>
 
+
                         <div class="grafik-batang-area">
 
                             <div
                                 class="grafik-batang"
                                 style="height: {{ ($jumlah / $maksimum) * 100 }}%;"
                             >
+
                                 <span class="batang-shine"></span>
+
                             </div>
 
                         </div>
 
+
                         <span class="grafik-label">
-                            {{ $labelsBulan[$index] }}
+                            {{ $labelsBulan[$index] ?? '-' }}
                         </span>
 
                     </div>
@@ -263,13 +315,16 @@
     </div>
 
 
+
     {{-- =====================================================
-         DUA KOLOM
+         REKAP BAWAH
     ====================================================== --}}
     <div class="rekap-two-column">
 
 
-        {{-- STATUS --}}
+        {{-- =================================================
+             STATUS
+        ================================================== --}}
         <div class="rekap-card status-card">
 
             <div class="rekap-card-heading">
@@ -306,18 +361,22 @@
                 <table class="tabel-rekap">
 
                     <thead>
+
                         <tr>
                             <th>No.</th>
                             <th>Status Pendaftaran</th>
                             <th>Jumlah</th>
                         </tr>
+
                     </thead>
+
 
                     <tbody>
 
                         @forelse ($rekapStatus as $status => $total)
 
                             @php
+
                                 $statusLower = strtolower($status ?? '');
 
                                 if (str_contains($statusLower, 'terbit')) {
@@ -331,7 +390,9 @@
                                 } else {
                                     $statusClass = 'status-default';
                                 }
+
                             @endphp
+
 
                             <tr>
 
@@ -340,16 +401,23 @@
                                 </td>
 
                                 <td>
+
                                     <span class="status-badge {{ $statusClass }}">
+
                                         <span class="status-dot"></span>
+
                                         {{ $status ?: 'Belum memiliki status' }}
+
                                     </span>
+
                                 </td>
 
                                 <td>
+
                                     <strong class="jumlah-status">
                                         {{ $total }}
                                     </strong>
+
                                 </td>
 
                             </tr>
@@ -357,18 +425,20 @@
                         @empty
 
                             <tr>
-                                <td colspan="3" class="kosong">
-                                    <div class="empty-small-icon">
-                                        ▥
-                                    </div>
 
+                                <td
+                                    colspan="3"
+                                    class="kosong"
+                                >
                                     Belum ada data pendaftaran.
                                 </td>
+
                             </tr>
 
                         @endforelse
 
                     </tbody>
+
 
                     <tfoot>
 
@@ -379,9 +449,11 @@
                             </th>
 
                             <th>
+
                                 <span class="total-footer">
                                     {{ $totalPendaftar }}
                                 </span>
+
                             </th>
 
                         </tr>
@@ -395,7 +467,10 @@
         </div>
 
 
-        {{-- JENIS KELAMIN --}}
+
+        {{-- =================================================
+             JENIS KELAMIN
+        ================================================== --}}
         <div class="rekap-card gender-card">
 
             <div class="rekap-card-heading">
@@ -429,7 +504,8 @@
 
             <div class="gender-content">
 
-                {{-- LAKI --}}
+
+                {{-- LAKI-LAKI --}}
                 <div class="gender-item">
 
                     <div class="gender-info">
@@ -452,6 +528,7 @@
 
                     </div>
 
+
                     <div class="progress-track">
 
                         <div
@@ -460,6 +537,7 @@
                         ></div>
 
                     </div>
+
 
                     <div class="progress-meta">
 
@@ -474,6 +552,7 @@
                     </div>
 
                 </div>
+
 
 
                 {{-- PEREMPUAN --}}
@@ -499,6 +578,7 @@
 
                     </div>
 
+
                     <div class="progress-track">
 
                         <div
@@ -507,6 +587,7 @@
                         ></div>
 
                     </div>
+
 
                     <div class="progress-meta">
 
@@ -521,6 +602,7 @@
                     </div>
 
                 </div>
+
 
 
                 <div class="gender-total-box">
@@ -541,31 +623,530 @@
 
     </div>
 
+
+
+    {{-- =====================================================
+         =====================================================
+         LAPORAN CETAK KHUSUS
+         =====================================================
+    ====================================================== --}}
+
+    <div class="print-report">
+
+
+        {{-- KOP --}}
+        <div class="print-header">
+
+            <div class="print-system-name">
+                SISTEM INFORMASI AK/I
+            </div>
+
+            <h1>
+                LAPORAN REKAPITULASI PENDAFTAR PENCARI KERJA
+            </h1>
+
+            <p>
+                Dinas Tenaga Kerja dan Transmigrasi Aceh Tamiang
+            </p>
+
+            <div class="print-line"></div>
+
+        </div>
+
+
+
+        {{-- INFORMASI --}}
+        <div class="print-information">
+
+
+            <div class="print-info-box">
+
+                <span class="print-info-label">
+                    JENIS LAPORAN
+                </span>
+
+                <strong>
+                    Rekap & Statistik Pendaftaran
+                </strong>
+
+            </div>
+
+
+            <div class="print-info-box">
+
+                <span class="print-info-label">
+                    PERIODE DATA
+                </span>
+
+                <strong>
+                    6 Bulan Terakhir
+                </strong>
+
+            </div>
+
+
+            <div class="print-info-box">
+
+                <span class="print-info-label">
+                    TANGGAL CETAK
+                </span>
+
+                <strong>
+                    {{ now()->format('d-m-Y H:i') }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        {{-- RINGKASAN ANGKA --}}
+        <div class="print-summary-grid">
+
+
+            <div class="print-summary-card">
+
+                <span>
+                    TOTAL PENDAFTAR
+                </span>
+
+                <strong>
+                    {{ $totalPendaftar }}
+                </strong>
+
+                <small>
+                    Seluruh data pendaftar
+                </small>
+
+            </div>
+
+
+            <div class="print-summary-card">
+
+                <span>
+                    AK/I TERBIT
+                </span>
+
+                <strong>
+                    {{ $totalAki }}
+                </strong>
+
+                <small>
+                    AK/I diterbitkan
+                </small>
+
+            </div>
+
+
+            <div class="print-summary-card">
+
+                <span>
+                    LAKI-LAKI
+                </span>
+
+                <strong>
+                    {{ $lakiLaki }}
+                </strong>
+
+                <small>
+                    {{ $persenLaki }}% dari total
+                </small>
+
+            </div>
+
+
+            <div class="print-summary-card">
+
+                <span>
+                    PEREMPUAN
+                </span>
+
+                <strong>
+                    {{ $perempuan }}
+                </strong>
+
+                <small>
+                    {{ $persenPerempuan }}% dari total
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        {{-- =================================================
+             A. REKAP 6 BULAN
+        ================================================== --}}
+        <div class="print-section">
+
+            <div class="print-section-title">
+                A. REKAPITULASI PENDAFTARAN 6 BULAN TERAKHIR
+            </div>
+
+
+            <table class="print-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="bulan-no">
+                            NO.
+                        </th>
+
+                        @foreach ($labelsBulan as $label)
+
+                            <th>
+                                {{ $label }}
+                            </th>
+
+                        @endforeach
+
+                        <th>
+                            TOTAL
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            1
+                        </td>
+
+                        @foreach ($dataPendaftaran as $jumlah)
+
+                            <td>
+                                {{ $jumlah }}
+                            </td>
+
+                        @endforeach
+
+                        <td class="print-total-cell">
+                            {{ $totalEnamBulan }}
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+
+        {{-- =================================================
+             STATUS + GENDER
+        ================================================== --}}
+        <div class="print-two-column">
+
+
+            {{-- STATUS --}}
+            <div class="print-section">
+
+                <div class="print-section-title">
+                    B. REKAPITULASI BERDASARKAN STATUS PENDAFTARAN
+                </div>
+
+
+                <table class="print-table status-print-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th class="col-no">
+                                NO.
+                            </th>
+
+                            <th>
+                                STATUS PENDAFTARAN
+                            </th>
+
+                            <th>
+                                JUMLAH
+                            </th>
+
+                            <th>
+                                %
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @forelse ($rekapStatus as $status => $total)
+
+                            @php
+
+                                $persenStatus = $totalPendaftar
+                                    ? round(($total / $totalPendaftar) * 100, 1)
+                                    : 0;
+
+                            @endphp
+
+
+                            <tr>
+
+                                <td>
+                                    {{ $loop->iteration }}
+                                </td>
+
+                                <td class="print-status-name">
+                                    {{ $status ?: 'Belum memiliki status' }}
+                                </td>
+
+                                <td>
+                                    {{ $total }}
+                                </td>
+
+                                <td>
+                                    {{ $persenStatus }}%
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+
+                                <td colspan="4">
+                                    Belum ada data pendaftaran.
+                                </td>
+
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr>
+
+                            <th colspan="2">
+                                TOTAL
+                            </th>
+
+                            <th>
+                                {{ $totalPendaftar }}
+                            </th>
+
+                            <th>
+                                100%
+                            </th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+
+
+            {{-- JENIS KELAMIN --}}
+            <div class="print-section">
+
+                <div class="print-section-title">
+                    C. REKAPITULASI BERDASARKAN JENIS KELAMIN
+                </div>
+
+
+                <table class="print-table gender-print-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th class="col-no">
+                                NO.
+                            </th>
+
+                            <th>
+                                JENIS KELAMIN
+                            </th>
+
+                            <th>
+                                JUMLAH
+                            </th>
+
+                            <th>
+                                %
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                1
+                            </td>
+
+                            <td class="print-status-name">
+                                Laki-laki
+                            </td>
+
+                            <td>
+                                {{ $lakiLaki }}
+                            </td>
+
+                            <td>
+                                {{ $persenLaki }}%
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                2
+                            </td>
+
+                            <td class="print-status-name">
+                                Perempuan
+                            </td>
+
+                            <td>
+                                {{ $perempuan }}
+                            </td>
+
+                            <td>
+                                {{ $persenPerempuan }}%
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+
+                    <tfoot>
+
+                        <tr>
+
+                            <th colspan="2">
+                                TOTAL
+                            </th>
+
+                            <th>
+                                {{ $totalGender }}
+                            </th>
+
+                            <th>
+                                100%
+                            </th>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+        {{-- =================================================
+             D. RINGKASAN
+        ================================================== --}}
+        <div class="print-section summary-print-section">
+
+            <div class="print-section-title">
+                D. RINGKASAN
+            </div>
+
+
+            <div class="print-summary-text">
+
+                Berdasarkan data yang tercatat pada
+                <strong>Sistem Informasi AK/I</strong>,
+                terdapat <strong>{{ $totalPendaftar }}</strong>
+                orang pencari kerja yang terdaftar.
+
+                Dari jumlah tersebut, sebanyak
+                <strong>{{ $totalAki }}</strong>
+                AK/I telah diterbitkan.
+
+                Berdasarkan jenis kelamin, terdapat
+                <strong>{{ $lakiLaki }}</strong>
+                pendaftar laki-laki dan
+                <strong>{{ $perempuan }}</strong>
+                pendaftar perempuan.
+
+            </div>
+
+        </div>
+
+
+
+        {{-- FOOTER --}}
+        <div class="print-footer">
+
+            <span>
+                Sistem Informasi AK/I
+            </span>
+
+            <span>
+                Dicetak pada {{ now()->format('d-m-Y H:i') }}
+            </span>
+
+        </div>
+
+
+    </div>
+
 </div>
+
 
 
 <style>
 
 /* =========================================================
-   BASE
+   DASAR
 ========================================================= */
 
 .rekap-page {
-    position: relative;
+    width: 100%;
     padding: 5px 2px 35px;
 
     color: #e4f1ec;
 }
 
+.rekap-page * {
+    box-sizing: border-box;
+}
+
 
 /* =========================================================
-   HERO
+   HEADER
 ========================================================= */
 
 .rekap-hero {
     position: relative;
     overflow: hidden;
 
+    width: 100%;
     min-height: 125px;
 
     display: flex;
@@ -629,6 +1210,7 @@
 
     display: flex;
     align-items: center;
+
     gap: 15px;
 }
 
@@ -654,8 +1236,6 @@
 
     font-size: 26px;
     font-weight: 900;
-
-    border: 2px solid rgba(255,255,255,.14);
 
     box-shadow:
         0 8px 20px rgba(250,204,21,.18);
@@ -698,6 +1278,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 7px;
 
     padding: 11px 16px;
@@ -713,9 +1294,6 @@
     font-weight: 900;
 
     cursor: pointer;
-
-    box-shadow:
-        0 6px 15px rgba(0,0,0,.15);
 
     transition: .2s ease;
 }
@@ -734,9 +1312,12 @@
 .statistik-grid {
     display: grid;
 
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
 
     gap: 15px;
+
+    width: 100%;
 
     margin-bottom: 20px;
 }
@@ -762,17 +1343,6 @@
 
     box-shadow:
         0 9px 23px rgba(0,0,0,.12);
-
-    transition: .2s ease;
-}
-
-.statistik-card:hover {
-    transform: translateY(-3px);
-
-    border-color: #3d7163;
-
-    box-shadow:
-        0 13px 28px rgba(0,0,0,.17);
 }
 
 .card-light {
@@ -810,8 +1380,8 @@
     z-index: 2;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 
     margin-bottom: 15px;
 }
@@ -904,12 +1474,14 @@
 
 
 /* =========================================================
-   CARD UMUM
+   CARD
 ========================================================= */
 
 .rekap-card {
     position: relative;
     overflow: hidden;
+
+    width: 100%;
 
     margin-bottom: 20px;
 
@@ -931,8 +1503,8 @@
 .rekap-card-heading {
     display: flex;
 
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 
     gap: 15px;
 
@@ -1022,9 +1594,6 @@
 }
 
 .label-periode {
-    display: inline-flex;
-    align-items: center;
-
     padding: 7px 11px;
 
     border-radius: 999px;
@@ -1070,10 +1639,10 @@
     bottom: 45px;
 
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
 
-    pointer-events: none;
+    flex-direction: column;
+
+    justify-content: space-between;
 }
 
 .grafik-grid-lines span {
@@ -1090,8 +1659,8 @@
 
     height: 100%;
 
-    justify-content: space-around;
     align-items: stretch;
+    justify-content: space-around;
 
     gap: 15px;
 
@@ -1102,10 +1671,12 @@
     flex: 1;
 
     display: flex;
-    flex-direction: column;
-    align-items: center;
 
     min-width: 0;
+
+    flex-direction: column;
+
+    align-items: center;
 }
 
 .grafik-angka {
@@ -1125,6 +1696,7 @@
     width: 100%;
 
     display: flex;
+
     align-items: flex-end;
     justify-content: center;
 }
@@ -1152,12 +1724,6 @@
         0 7px 17px rgba(5,150,105,.25);
 }
 
-.grafik-item:hover .grafik-batang {
-    filter: brightness(1.12);
-
-    transform: scaleX(1.06);
-}
-
 .batang-shine {
     position: absolute;
 
@@ -1173,20 +1739,20 @@
 }
 
 .grafik-label {
+    margin-top: 9px;
+    margin-bottom: 6px;
+
     color: #8ca79e;
 
     font-size: 10px;
     font-weight: 700;
-
-    margin-top: 9px;
-    margin-bottom: 6px;
 
     white-space: nowrap;
 }
 
 
 /* =========================================================
-   DUA KOLOM
+   DUA KOLOM HALAMAN
 ========================================================= */
 
 .rekap-two-column {
@@ -1198,7 +1764,7 @@
 
     gap: 20px;
 
-    align-items: stretch;
+    width: 100%;
 }
 
 .status-card,
@@ -1208,7 +1774,7 @@
 
 
 /* =========================================================
-   TABEL STATUS
+   TABEL
 ========================================================= */
 
 .table-responsive {
@@ -1224,8 +1790,6 @@
 
     border-collapse: separate;
     border-spacing: 0;
-
-    min-width: 480px;
 }
 
 .tabel-rekap th {
@@ -1239,16 +1803,10 @@
     font-weight: 900;
 
     text-transform: uppercase;
-    letter-spacing: .35px;
 
     text-align: left;
 
     border-bottom: 2px solid #41665b;
-    border-right: 2px solid #29483f;
-}
-
-.tabel-rekap th:first-child {
-    border-left: 2px solid #29483f;
 }
 
 .tabel-rekap td {
@@ -1261,19 +1819,10 @@
     background: #12221e;
 
     border-bottom: 2px solid #263f38;
-    border-right: 2px solid #263f38;
-}
-
-.tabel-rekap td:first-child {
-    border-left: 2px solid #263f38;
 }
 
 .tabel-rekap tbody tr:nth-child(even) td {
     background: #152722;
-}
-
-.tabel-rekap tbody tr:hover td {
-    background: #1b342d;
 }
 
 .nomor-status {
@@ -1285,12 +1834,6 @@
 }
 
 .jumlah-status {
-    display: inline-flex;
-
-    min-width: 30px;
-
-    justify-content: center;
-
     color: #e3f5ee;
 
     font-size: 14px;
@@ -1381,10 +1924,6 @@
     color: #d8eee7;
 
     text-transform: none;
-
-    font-size: 11px;
-
-    border-top: 2px solid #41665b;
 }
 
 .total-footer {
@@ -1396,41 +1935,18 @@
 
     background: #087c5a;
 
-    color: #ffffff;
-
-    border: 1px solid #31bb91;
+    color: white;
 
     font-size: 11px;
     font-weight: 900;
 }
 
 .kosong {
+    padding: 35px !important;
+
     text-align: center !important;
 
-    padding: 35px 20px !important;
-
     color: #7f9990 !important;
-}
-
-.empty-small-icon {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin: 0 auto 8px;
-
-    border-radius: 12px;
-
-    background: #1c352e;
-
-    color: #4ed6a4;
-
-    border: 2px solid #315a4e;
-
-    font-size: 17px;
 }
 
 
@@ -1453,10 +1969,6 @@
     margin-bottom: 25px;
 }
 
-.gender-item:last-of-type {
-    margin-bottom: 22px;
-}
-
 .gender-info {
     display: flex;
 
@@ -1474,6 +1986,7 @@
 
 .gender-name {
     display: flex;
+
     align-items: center;
 
     gap: 8px;
@@ -1542,9 +2055,6 @@
             #7955d6,
             #a78bfa
         );
-
-    box-shadow:
-        0 0 10px rgba(139,92,246,.25);
 }
 
 .perempuan-fill {
@@ -1554,9 +2064,6 @@
             #d9367c,
             #f472b6
         );
-
-    box-shadow:
-        0 0 10px rgba(236,72,153,.22);
 }
 
 .progress-meta {
@@ -1611,13 +2118,23 @@
 
 
 /* =========================================================
+   LAPORAN CETAK - NORMALNYA DISEMBUNYIKAN
+========================================================= */
+
+.print-report {
+    display: none;
+}
+
+
+/* =========================================================
    RESPONSIVE
 ========================================================= */
 
 @media (max-width: 1050px) {
 
     .statistik-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
     .rekap-two-column {
@@ -1630,10 +2147,12 @@
     }
 }
 
+
 @media (max-width: 700px) {
 
     .rekap-hero {
         align-items: flex-start;
+
         flex-direction: column;
 
         padding: 19px;
@@ -1647,48 +2166,22 @@
         grid-template-columns: 1fr;
     }
 
-    .grafik-area {
-        height: 245px;
-
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
-    .grafik-grid-lines {
-        left: 15px;
-        right: 15px;
-    }
-
     .rekap-card-heading {
         align-items: flex-start;
+
         flex-direction: column;
     }
+
+    .grafik-area {
+        height: 245px;
+    }
 }
+
 
 @media (max-width: 500px) {
 
     .rekap-page {
         padding: 2px 0 20px;
-    }
-
-    .hero-icon {
-        width: 46px;
-        height: 46px;
-        min-width: 46px;
-
-        font-size: 21px;
-    }
-
-    .rekap-hero h2 {
-        font-size: 19px;
-    }
-
-    .rekap-hero p {
-        font-size: 11px;
-    }
-
-    .statistik-card {
-        padding: 15px;
     }
 
     .statistik-data h2 {
@@ -1702,61 +2195,619 @@
 
 
 /* =========================================================
-   PRINT
+   =========================================================
+   PRINT A4 LANDSCAPE
+   =========================================================
 ========================================================= */
 
 @media print {
 
-    .main-sidebar,
-    .main-header,
-    .main-footer,
-    .admin-sidebar,
-    .admin-navbar,
-    .btn-cetak {
-        display: none !important;
-    }
-
-    .rekap-page {
-        padding: 0;
-    }
-
-    .rekap-hero,
-    .statistik-card,
-    .rekap-card {
-        box-shadow: none;
-    }
-
-    .rekap-hero {
-        background: white !important;
-
-        border: 1px solid #777;
-    }
-
-    .rekap-hero h2,
-    .rekap-hero p,
-    .hero-label {
-        color: #000 !important;
-    }
-
-    .tabel-rekap th,
-    .tabel-rekap td {
-        color: #000 !important;
-
-        background: white !important;
-
-        border: 1px solid #777 !important;
-    }
-
-    .status-badge {
-        color: #000 !important;
-
-        background: white !important;
-    }
-
     @page {
-        size: landscape;
-        margin: 1cm;
+        size: A4 landscape;
+
+        margin:
+            7mm
+            8mm
+            7mm
+            8mm;
     }
+
+
+    /*
+     * SEMBUNYIKAN SEMUA HALAMAN DASHBOARD
+     */
+    body * {
+        visibility: hidden !important;
+    }
+
+
+    /*
+     * HANYA LAPORAN YANG TERLIHAT
+     */
+    .print-report,
+    .print-report * {
+        visibility: visible !important;
+    }
+
+
+    /*
+     * LAPORAN BENAR-BENAR MEMAKAI
+     * AREA KERTAS
+     */
+    .print-report {
+
+        display: block !important;
+
+        position: fixed !important;
+
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        background: #ffffff !important;
+
+        color: #000000 !important;
+
+        font-family:
+            Arial,
+            Helvetica,
+            sans-serif !important;
+
+        font-size: 8px !important;
+
+        line-height: 1.25 !important;
+
+        box-sizing: border-box !important;
+
+        z-index: 999999 !important;
+    }
+
+
+    .print-report * {
+        box-sizing: border-box !important;
+    }
+
+
+    /*
+     * HILANGKAN CONTAINER ADMIN
+     */
+    .rekap-page {
+        position: static !important;
+
+        width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+    }
+
+
+    /* =====================================================
+       KOP
+    ====================================================== */
+
+    .print-header {
+
+        width: 100% !important;
+
+        margin: 0 0 6px !important;
+
+        padding: 0 !important;
+
+        text-align: center !important;
+
+        color: #000000 !important;
+    }
+
+
+    .print-system-name {
+
+        margin-bottom: 2px !important;
+
+        color: #000000 !important;
+
+        font-size: 8px !important;
+
+        font-weight: 700 !important;
+
+        letter-spacing: 1px !important;
+    }
+
+
+    .print-header h1 {
+
+        margin: 0 0 2px !important;
+
+        color: #000000 !important;
+
+        font-size: 15px !important;
+
+        line-height: 1.1 !important;
+
+        font-weight: 800 !important;
+    }
+
+
+    .print-header p {
+
+        margin: 0 !important;
+
+        color: #000000 !important;
+
+        font-size: 8px !important;
+    }
+
+
+    .print-line {
+
+        width: 100% !important;
+
+        height: 2px !important;
+
+        margin-top: 5px !important;
+
+        background: #000000 !important;
+    }
+
+
+    /* =====================================================
+       INFORMASI
+    ====================================================== */
+
+    .print-information {
+
+        display: grid !important;
+
+        grid-template-columns:
+            1.2fr
+            1fr
+            1fr !important;
+
+        gap: 5px !important;
+
+        width: 100% !important;
+
+        margin-bottom: 5px !important;
+    }
+
+
+    .print-info-box {
+
+        min-height: 34px !important;
+
+        padding: 5px 7px !important;
+
+        display: flex !important;
+
+        flex-direction: column !important;
+
+        justify-content: center !important;
+
+        border: 1px solid #555555 !important;
+
+        background: #f7f7f7 !important;
+
+        color: #000000 !important;
+    }
+
+
+    .print-info-label {
+
+        margin-bottom: 2px !important;
+
+        color: #333333 !important;
+
+        font-size: 6px !important;
+
+        font-weight: 700 !important;
+
+        letter-spacing: .3px !important;
+    }
+
+
+    .print-info-box strong {
+
+        color: #000000 !important;
+
+        font-size: 7.5px !important;
+
+        font-weight: 700 !important;
+    }
+
+
+    /* =====================================================
+       RINGKASAN ANGKA
+    ====================================================== */
+
+    .print-summary-grid {
+
+        display: grid !important;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr)) !important;
+
+        gap: 5px !important;
+
+        width: 100% !important;
+
+        margin-bottom: 6px !important;
+    }
+
+
+    .print-summary-card {
+
+        min-height: 50px !important;
+
+        padding: 6px 8px !important;
+
+        border: 1px solid #555555 !important;
+
+        background: #ffffff !important;
+
+        color: #000000 !important;
+    }
+
+
+    .print-summary-card span {
+
+        display: block !important;
+
+        margin-bottom: 2px !important;
+
+        color: #333333 !important;
+
+        font-size: 6px !important;
+
+        font-weight: 700 !important;
+    }
+
+
+    .print-summary-card strong {
+
+        display: block !important;
+
+        margin-bottom: 2px !important;
+
+        color: #000000 !important;
+
+        font-size: 16px !important;
+
+        line-height: 1 !important;
+
+        font-weight: 800 !important;
+    }
+
+
+    .print-summary-card small {
+
+        color: #444444 !important;
+
+        font-size: 6px !important;
+    }
+
+
+    /* =====================================================
+       SECTION
+    ====================================================== */
+
+    .print-section {
+
+        width: 100% !important;
+
+        margin: 0 0 5px !important;
+
+        padding: 0 !important;
+
+        page-break-inside: avoid !important;
+
+        break-inside: avoid !important;
+    }
+
+
+    .print-section-title {
+
+        width: 100% !important;
+
+        margin: 0 0 2px !important;
+
+        padding: 4px 6px !important;
+
+        border: 1px solid #555555 !important;
+
+        background: #e9e9e9 !important;
+
+        color: #000000 !important;
+
+        font-size: 7.5px !important;
+
+        line-height: 1.1 !important;
+
+        font-weight: 800 !important;
+    }
+
+
+    /* =====================================================
+       TABEL CETAK
+    ====================================================== */
+
+    .print-table {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        border-collapse: collapse !important;
+
+        table-layout: fixed !important;
+
+        page-break-inside: avoid !important;
+
+        break-inside: avoid !important;
+    }
+
+
+    .print-table th,
+    .print-table td {
+
+        padding: 3.5px 5px !important;
+
+        border: 1px solid #555555 !important;
+
+        background: #ffffff !important;
+
+        color: #000000 !important;
+
+        font-size: 7px !important;
+
+        line-height: 1.15 !important;
+
+        text-align: center !important;
+
+        vertical-align: middle !important;
+
+        overflow-wrap: anywhere !important;
+    }
+
+
+    .print-table th {
+
+        background: #eeeeee !important;
+
+        font-weight: 800 !important;
+    }
+
+
+    .print-table tfoot th {
+
+        background: #e3e3e3 !important;
+
+        font-weight: 800 !important;
+    }
+
+
+    .print-total-cell {
+
+        font-weight: 800 !important;
+    }
+
+
+    /* =====================================================
+       REKAP 6 BULAN
+    ====================================================== */
+
+    .print-table:not(.status-print-table):not(.gender-print-table)
+    th,
+    .print-table:not(.status-print-table):not(.gender-print-table)
+    td {
+
+        height: 22px !important;
+    }
+
+
+    .bulan-no {
+
+        width: 8% !important;
+    }
+
+
+    /* =====================================================
+       STATUS + GENDER BERDAMPINGAN
+    ====================================================== */
+
+    .print-two-column {
+
+        display: grid !important;
+
+        grid-template-columns:
+            1.35fr
+            .85fr !important;
+
+        gap: 7px !important;
+
+        width: 100% !important;
+
+        align-items: start !important;
+    }
+
+
+    .print-two-column .print-section {
+
+        min-width: 0 !important;
+
+        margin-bottom: 0 !important;
+    }
+
+
+    /* =====================================================
+       TABEL STATUS
+    ====================================================== */
+
+    .status-print-table th:first-child,
+    .status-print-table td:first-child {
+
+        width: 9% !important;
+    }
+
+
+    .status-print-table th:nth-child(2),
+    .status-print-table td:nth-child(2) {
+
+        width: 57% !important;
+
+        text-align: left !important;
+    }
+
+
+    .status-print-table th:nth-child(3),
+    .status-print-table td:nth-child(3) {
+
+        width: 17% !important;
+    }
+
+
+    .status-print-table th:nth-child(4),
+    .status-print-table td:nth-child(4) {
+
+        width: 17% !important;
+    }
+
+
+    /* =====================================================
+       TABEL JENIS KELAMIN
+    ====================================================== */
+
+    .gender-print-table th:first-child,
+    .gender-print-table td:first-child {
+
+        width: 13% !important;
+    }
+
+
+    .gender-print-table th:nth-child(2),
+    .gender-print-table td:nth-child(2) {
+
+        width: 47% !important;
+
+        text-align: left !important;
+    }
+
+
+    .gender-print-table th:nth-child(3),
+    .gender-print-table td:nth-child(3) {
+
+        width: 20% !important;
+    }
+
+
+    .gender-print-table th:nth-child(4),
+    .gender-print-table td:nth-child(4) {
+
+        width: 20% !important;
+    }
+
+
+    .print-status-name {
+
+        text-align: left !important;
+
+        font-weight: 700 !important;
+    }
+
+
+    .col-no {
+
+        width: 9% !important;
+    }
+
+
+    /* =====================================================
+       RINGKASAN
+    ====================================================== */
+
+    .summary-print-section {
+
+        margin-top: 1px !important;
+
+        margin-bottom: 3px !important;
+    }
+
+
+    .print-summary-text {
+
+        width: 100% !important;
+
+        min-height: 34px !important;
+
+        padding: 6px 8px !important;
+
+        border: 1px solid #555555 !important;
+
+        background: #fafafa !important;
+
+        color: #000000 !important;
+
+        font-size: 7px !important;
+
+        line-height: 1.35 !important;
+
+        text-align: justify !important;
+    }
+
+
+    .print-summary-text strong {
+
+        color: #000000 !important;
+
+        font-weight: 800 !important;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    .print-footer {
+
+        width: 100% !important;
+
+        display: flex !important;
+
+        justify-content: space-between !important;
+
+        align-items: center !important;
+
+        margin-top: 4px !important;
+
+        padding-top: 4px !important;
+
+        border-top: 1px solid #777777 !important;
+
+        color: #333333 !important;
+
+        font-size: 6px !important;
+    }
+
+
+    /* =====================================================
+       PAKSA WARNA CETAK
+    ====================================================== */
+
+    * {
+
+        -webkit-print-color-adjust: exact !important;
+
+        print-color-adjust: exact !important;
+    }
+
 }
 
 </style>
