@@ -22,58 +22,64 @@ class ProfilAdminController extends Controller
         $admin = Auth::user();
 
         $data = $request->validate([
-            'name' => [
-                'required',
-                'string',
-                'max:255',
-            ],
+            'name' => 'required|string|max:255',
 
-            'password' => [
-                'nullable',
-                'string',
-                'min:8',
-                'confirmed',
-            ],
+            'password' => 'nullable|string|min:8|confirmed',
 
-            'foto' => [
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:2048',
-            ],
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+
         ], [
             'name.required' => 'Nama admin wajib diisi.',
-            'name.max' => 'Nama admin maksimal 255 karakter.',
             'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama.',
-            'foto.image' => 'File yang dipilih harus berupa gambar.',
-            'foto.mimes' => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'foto.image' => 'File harus berupa gambar.',
+            'foto.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
             'foto.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
 
+        // UPDATE NAMA
         $admin->name = $data['name'];
 
+        // UPDATE PASSWORD JIKA DIISI
         if (!empty($data['password'])) {
             $admin->password = Hash::make($data['password']);
         }
 
+        // UPDATE FOTO PROFIL
         if ($request->hasFile('foto')) {
 
-            if (!empty($admin->foto)) {
-                Storage::disk('public')->delete($admin->foto);
-            }
-
-            $admin->foto = $request->file('foto')->store(
+            // Simpan foto baru terlebih dahulu
+            $fotoBaru = $request->file('foto')->store(
                 'profil',
                 'public'
             );
+
+            if (!$fotoBaru) {
+                return back()->withErrors([
+                    'foto' => 'Foto gagal disimpan.'
+                ]);
+            }
+
+            // Simpan path foto baru
+            $fotoLama = $admin->foto;
+            $admin->foto = $fotoBaru;
+
+            $admin->save();
+
+            // Hapus foto lama setelah foto baru berhasil disimpan
+            if ($fotoLama) {
+                Storage::disk('public')->delete($fotoLama);
+            }
+
+            return redirect()
+                ->route('admin.profil.index')
+                ->with('success', 'Profil dan foto admin berhasil diperbarui.');
         }
 
         $admin->save();
 
-        return back()->with(
-            'success',
-            'Profil admin berhasil diperbarui.'
-        );
+        return redirect()
+            ->route('admin.profil.index')
+            ->with('success', 'Profil admin berhasil diperbarui.');
     }
 }

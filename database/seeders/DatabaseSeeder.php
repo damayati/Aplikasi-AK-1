@@ -2,41 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed aplikasi AK/I.
+     * Seed the application's database.
      */
     public function run(): void
     {
-        User::updateOrCreate(
-            [
-                'name' => 'Admin',
-            ],
-            [
-                'password' => Hash::make('admin12345'),
-                'role' => 'admin',
-            ]
-        );
-
-        User::updateOrCreate(
-            [
-                'name' => 'Petugas',
-            ],
-            [
-                
-                'password' => Hash::make('petugas12345'),
-                'role' => 'petugas',
-            ]
-        );
-
+        // Memanggil Seeder AK1 untuk data master (Pendidikan, Jurusan, Keahlian, Agama)
         $this->call([
-            PendidikanSeeder::class,
-            JurusanSeeder::class,
+            SeederAK1::class,
         ]);
     }
 }

@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login Admin - Sistem Informasi AK/I Disnakertrans Aceh Tamiang</title>
+    <title>Login Pengelola - Sistem Informasi AK/I Disnakertrans Aceh Tamiang</title>
 
     <style>
         * {
@@ -21,7 +22,6 @@
             padding: 24px;
             font-family: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
             background-color: #041f1a;
-            /* Latar gelap bertekstur titik + pendar cahaya warna-warni menyala */
             background-image:
                 radial-gradient(circle at 18% 22%, rgba(16, 185, 129, 0.35), transparent 42%),
                 radial-gradient(circle at 82% 78%, rgba(245, 158, 11, 0.28), transparent 45%),
@@ -33,7 +33,6 @@
             overflow-x: hidden;
         }
 
-        /* Ornamen cincin cahaya di latar belakang */
         body::before {
             content: "";
             position: fixed;
@@ -58,9 +57,7 @@
             pointer-events: none;
         }
 
-        /* =========================
-           KOTAK LOGIN 3D TIMBUL & GLOWING
-        ========================= */
+        /* KOTAK LOGIN */
 
         .login-box {
             width: 100%;
@@ -87,7 +84,6 @@
                 0 0 55px rgba(253, 224, 71, 0.3);
         }
 
-        /* Kilau kaca halus di bagian atas kartu */
         .login-box::before {
             content: "";
             position: absolute;
@@ -100,9 +96,7 @@
             pointer-events: none;
         }
 
-        /* =========================
-           BADGE & LOGO 3D
-        ========================= */
+        /* BADGE & LOGO */
 
         .agency-badge {
             display: block;
@@ -173,9 +167,7 @@
             margin-top: 2px;
         }
 
-        /* =========================
-           ALERT ERROR & SUCCESS
-        ========================= */
+        /* ALERT ERROR & SUCCESS */
 
         .error {
             background: linear-gradient(135deg, rgba(244, 63, 94, 0.25), rgba(159, 18, 57, 0.4));
@@ -203,9 +195,7 @@
             box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
         }
 
-        /* =========================
-           FORM & INPUT TIMBUL
-        ========================= */
+        /* FORM & INPUT */
 
         .form-group {
             margin-bottom: 20px;
@@ -275,9 +265,7 @@
             transform: translateY(-50%);
         }
 
-        /* =========================
-           TOMBOL MASUK 3D SUPER TIMBUL
-        ========================= */
+        /* TOMBOL MASUK */
 
         .btn-submit {
             width: 100%;
@@ -309,9 +297,7 @@
             border-bottom-width: 2px;
         }
 
-        /* =========================
-           FOOTER KARTU & LINK KEMBALI
-        ========================= */
+        /* FOOTER */
 
         .security-note {
             margin-top: 20px;
@@ -322,6 +308,7 @@
             text-align: center;
             font-size: 12px;
             color: #a7f3d0;
+            line-height: 1.6;
         }
 
         .back {
@@ -368,7 +355,7 @@
 <div class="login-box">
 
     <div class="agency-badge">
-        🔐 Portal Petugas & Verifikator
+        🔐 Portal Pengelola AK/I
     </div>
 
     <div class="logo">
@@ -377,7 +364,7 @@
         </div>
     </div>
 
-    <h2>Login <span>Admin</span></h2>
+    <h2>Login <span>Pengelola</span></h2>
 
     <div class="subtitle">
         Sistem Informasi Pendaftaran Kartu AK/I
@@ -400,7 +387,7 @@
         @csrf
 
         <div class="form-group">
-            <label for="name">👤 Nama Admin</label>
+            <label for="name">👤 Nama Pengguna</label>
 
             <div class="input-wrapper">
                 <input
@@ -408,7 +395,7 @@
                     id="name"
                     name="name"
                     value="{{ old('name') }}"
-                    placeholder="Masukkan nama akun Admin"
+                    placeholder="Masukkan nama pengguna"
                     required
                     autofocus
                 >
@@ -423,7 +410,7 @@
                     type="password"
                     id="password"
                     name="password"
-                    placeholder="Masukkan kata sandi Admin"
+                    placeholder="Masukkan password"
                     required
                 >
                 <button type="button" class="toggle-pass" onclick="togglePassword()">
@@ -438,7 +425,8 @@
     </form>
 
     <div class="security-note">
-        Akses khusus petugas pengelola data pencari kerja & penerbitan Kartu AK/I.
+        Akses khusus Admin dan Petugas untuk mengelola data pencari kerja,
+        melakukan verifikasi pendaftaran, dan menerbitkan Kartu AK/I.
     </div>
 
     <div class="back">
@@ -453,6 +441,7 @@
     function togglePassword() {
         const input = document.getElementById('password');
         const btn = document.querySelector('.toggle-pass');
+
         if (input.type === 'password') {
             input.type = 'text';
             btn.textContent = 'Sembunyi';
