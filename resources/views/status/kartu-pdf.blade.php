@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Kartu AK/I</title>
+    <title>Kartu AK/I - Pencari Kerja</title>
 
     <style>
         @page {
@@ -15,37 +14,48 @@
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
             margin: 0;
             padding: 0;
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 9px;
             color: #111;
+            font-size: 10px;
         }
 
         table {
             border-collapse: collapse;
         }
 
+        /* UKURAN KERTAS: A4 LANDSCAPE */
         .halaman {
-            width: 100%;
-            height: 190mm;
+            width: 287mm;
+            height: 200mm;
+            padding: 4mm;
             border: 1px solid #222;
-            padding: 5mm;
+            overflow: hidden;
             position: relative;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+
+        .halaman-depan {
+            page-break-after: always;
+            break-after: page;
         }
 
         .halaman-belakang {
-            page-break-before: always;
+            page-break-after: auto;
+            break-after: auto;
         }
 
-        /* =========================
+        /* =====================================
            HALAMAN DEPAN
-        ========================= */
+        ===================================== */
 
         .layout-depan {
             width: 100%;
             height: 100%;
+            table-layout: fixed;
         }
 
         .kolom-ketentuan {
@@ -60,106 +70,135 @@
         }
 
         .kotak-ketentuan {
+            height: 185mm;
             border: 1px solid #222;
-            height: 178mm;
             padding: 13px;
         }
 
         .judul-ketentuan {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: bold;
-            margin-bottom: 17px;
+            margin-bottom: 20px;
         }
 
         .isi-ketentuan {
-            font-size: 10px;
+            font-size: 11px;
             line-height: 1.8;
             text-align: justify;
         }
 
-        .isi-ketentuan div {
-            margin-bottom: 15px;
+        .isi-ketentuan p {
+            margin: 0 0 17px 0;
         }
+
+        /* KOP INSTANSI */
 
         .kop {
             width: 100%;
+            table-layout: fixed;
             border-bottom: 2px solid #222;
             padding-bottom: 8px;
         }
 
-        .logo {
-            width: 65px;
+        .kolom-logo {
+            width: 75px;
             text-align: center;
             vertical-align: middle;
         }
 
-        .logo img {
-            width: 52px;
-            height: 58px;
+        .logo-instansi {
+            width: 65px;
+            height: 70px;
+            object-fit: contain;
         }
 
         .nama-instansi {
             text-align: center;
             vertical-align: middle;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: bold;
-            line-height: 1.6;
+            line-height: 1.5;
+            padding: 0 5px;
+        }
+
+        .nama-instansi .pemerintah {
+            font-size: 15px;
+        }
+
+        .nama-instansi .dinas {
+            font-size: 14px;
+        }
+
+        .nama-instansi .alamat-instansi {
+            font-size: 9px;
+            font-weight: normal;
+        }
+
+        .kolom-label-aki {
+            width: 75px;
+            vertical-align: top;
+            text-align: center;
         }
 
         .label-aki {
             border: 1px solid #222;
-            padding: 6px 4px;
+            padding: 7px 3px;
             font-size: 10px;
             font-weight: bold;
-            text-align: center;
         }
 
         .judul-kartu {
             border: 1px solid #222;
-            text-align: center;
-            font-weight: bold;
-            font-size: 12px;
-            padding: 8px 4px;
-            margin-top: 9px;
+            margin-top: 10px;
             margin-bottom: 10px;
+            padding: 9px 5px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
         }
 
         .judul-kecil {
+            font-size: 10px;
             font-weight: bold;
             margin-bottom: 5px;
         }
 
         .nomor-pendaftaran {
             border: 1px solid #222;
-            padding: 8px;
-            font-size: 11px;
+            padding: 9px;
+            font-size: 12px;
             font-weight: bold;
-            margin-bottom: 9px;
+            margin-bottom: 10px;
         }
+
+        /* NIK */
 
         .nik {
             width: 100%;
-            margin-bottom: 12px;
+            table-layout: fixed;
+            margin-bottom: 13px;
         }
 
         .nik td {
             border: 1px solid #222;
-            width: 6.25%;
-            height: 25px;
+            height: 27px;
             text-align: center;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: bold;
         }
 
+        /* FOTO DAN IDENTITAS */
+
         .identitas {
             width: 100%;
+            table-layout: fixed;
         }
 
         .kolom-foto {
             width: 29%;
-            vertical-align: top;
             text-align: center;
-            padding-right: 10px;
+            vertical-align: top;
+            padding-right: 9px;
         }
 
         .kolom-data {
@@ -167,183 +206,255 @@
             vertical-align: top;
         }
 
-        .foto {
-            width: 31mm;
-            height: 41mm;
+        .bingkai-foto {
+            width: 32mm;
+            height: 42mm;
             border: 1px solid #222;
             margin: 0 auto;
-            text-align: center;
             padding: 1px;
         }
 
-        .foto img {
-            width: 29mm;
-            height: 39mm;
+        .bingkai-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .label-foto {
+            font-size: 10px;
             font-weight: bold;
             margin-top: 6px;
         }
 
         .baris-data {
             width: 100%;
+            table-layout: fixed;
+            font-size: 10px;
         }
 
         .baris-data td {
-            padding: 7px 3px;
-            vertical-align: bottom;
+            padding: 8px 4px;
+            vertical-align: middle;
+            border-bottom: 1px dotted #333;
+            line-height: 1.5;
         }
 
-        .label {
-            width: 34%;
+        .label-data {
+            width: 32%;
             font-weight: bold;
         }
 
         .titik-dua {
-            width: 3%;
+            width: 4%;
             text-align: center;
         }
 
-        .nilai {
-            width: 63%;
-            border-bottom: 1px dotted #333;
-            padding-bottom: 4px;
+        .nilai-data {
+            width: 64%;
+            overflow-wrap: anywhere;
         }
 
-        /* =========================
+        /* =====================================
            HALAMAN BELAKANG
-        ========================= */
+        ===================================== */
 
         .judul-belakang {
             text-align: center;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
 
         .nomor-belakang {
-            margin-bottom: 10px;
-            font-size: 9px;
+            font-size: 10px;
+            margin-bottom: 5px;
         }
 
         .layout-belakang {
             width: 100%;
+            table-layout: fixed;
         }
 
         .belakang-kiri {
-            width: 48%;
+            width: 49%;
             vertical-align: top;
-            padding-right: 9px;
+            padding-right: 10px;
         }
 
         .belakang-kanan {
-            width: 52%;
+            width: 51%;
             vertical-align: top;
-            padding-left: 9px;
+            padding-left: 8px;
         }
 
         .subjudul {
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: bold;
-            margin-top: 5px;
-            margin-bottom: 7px;
+            margin: 2px 0 4px;
         }
 
-        .tabel {
+        /* TABEL LAPORAN */
+
+        .tabel-laporan {
             width: 100%;
-            margin-bottom: 12px;
+            table-layout: fixed;
+            margin-bottom: 5px;
         }
 
-        .tabel th,
-        .tabel td {
+        .tabel-laporan th,
+        .tabel-laporan td {
             border: 1px solid #222;
-            padding: 7px 5px;
+            padding: 3px 5px;
             vertical-align: middle;
         }
 
-        .tabel th {
+        .tabel-laporan th {
             text-align: center;
-            font-weight: bold;
-            background-color: #eeeeee;
+            font-size: 9px;
+            line-height: 1.2;
+            background: #eee;
+        }
+
+        .tabel-laporan td {
+            height: 18mm;
+            font-size: 10px;
         }
 
         .tengah {
             text-align: center;
         }
 
-        .laporan td {
-            height: 34px;
+        /* PENDIDIKAN FORMAL */
+
+        .tabel-pendidikan {
+            width: 100%;
+            table-layout: fixed;
+            margin-bottom: 5px;
         }
 
-        .pendidikan td {
-            height: 29px;
+        .tabel-pendidikan th,
+        .tabel-pendidikan td {
+            border: 1px solid #222;
+            padding: 3px 5px;
+            vertical-align: middle;
         }
 
-        .keterampilan td {
-            height: 29px;
+        .tabel-pendidikan th {
+            background: #eee;
+            text-align: center;
+            font-size: 9px;
         }
+
+        .tabel-pendidikan td {
+            height: 16px;
+            font-size: 10px;
+        }
+
+        /* KETERAMPILAN */
+
+        .tabel-keterampilan {
+            width: 100%;
+            table-layout: fixed;
+            margin-bottom: 6px;
+        }
+
+        .tabel-keterampilan th,
+        .tabel-keterampilan td {
+            border: 1px solid #222;
+            padding: 3px 5px;
+            vertical-align: middle;
+        }
+
+        .tabel-keterampilan th {
+            background: #eee;
+            text-align: center;
+            font-size: 9px;
+        }
+
+        .tabel-keterampilan td {
+            height: 16px;
+            font-size: 10px;
+        }
+
+        /* KOTAK PENERIMAAN */
 
         .kotak-terbit {
             border: 1px solid #222;
-            padding: 12px;
-            height: 42mm;
-            line-height: 2.5;
+            height: 19mm;
+            padding: 5px 8px;
+            font-size: 9.5px;
             font-weight: bold;
+            line-height: 1.8;
         }
 
         .garis-isian {
             display: inline-block;
-            width: 60%;
+            width: 55%;
+            height: 8px;
             border-bottom: 1px dotted #222;
-            height: 15px;
         }
 
-        /* TANDA TANGAN */
+        /* TANDA TANGAN (TANPA KOTAK) */
 
-        .ttd {
+        .ttd-box {
             width: 100%;
+            table-layout: fixed;
             margin-top: 12px;
         }
 
-        .ttd td {
+        .ttd-box td {
             width: 50%;
             text-align: center;
             vertical-align: top;
-            padding: 4px 15px;
+            padding: 0 5px;
         }
 
         .jabatan {
-            height: 32px;
+            height: 24px;
+            font-size: 8px;
             font-weight: bold;
-            line-height: 1.5;
+            line-height: 1.25;
         }
 
         .gambar-ttd {
-            height: 42px;
-            margin-top: 3px;
-            margin-bottom: 3px;
+            height: 30px;
+            margin: 2px 0;
         }
 
         .gambar-ttd img {
-            max-width: 115px;
-            max-height: 40px;
+            max-width: 95px;
+            max-height: 28px;
+            object-fit: contain;
         }
 
         .nama-ttd {
+            font-size: 9px;
             font-weight: bold;
             text-decoration: underline;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .nip {
-            font-size: 9px;
+            font-size: 8px;
         }
 
         .catatan {
-            font-size: 8px;
+            font-size: 7.5px;
             font-style: italic;
             margin-top: 6px;
+        }
+
+        @media print {
+            html, body {
+                margin: 0;
+                padding: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .halaman {
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>
@@ -351,10 +462,57 @@
 <body>
 
 @php
-    $logoPath = public_path('images/logo-aceh-tamiang.png');
+    /*
+    |--------------------------------------------------------------------------
+    | GAMBAR LOGO DAN TANDA TANGAN
+    |--------------------------------------------------------------------------
+    | Gambar dibuat menjadi Base64 supaya dapat tampil saat dicetak.
+    */
 
-    $ttdRosnifah = public_path('images/ttd-rosnifah.png');
-    $ttdRita = public_path('images/ttd-rita.png');
+    $ambilGambar = function ($path) {
+        if (!file_exists($path)) {
+            return null;
+        }
+
+        $mime = mime_content_type($path) ?: 'image/png';
+
+        return 'data:' . $mime . ';base64,' .
+            base64_encode(file_get_contents($path));
+    };
+
+    $logoSrc = $ambilGambar(
+        public_path('images/logo-aceh-tamiang.png')
+    );
+
+    $ttdRosnifah = $ambilGambar(
+        public_path('images/ttd-rosnifah.png')
+    );
+
+    $ttdRita = $ambilGambar(
+        public_path('images/ttd-rita.png')
+    );
+
+    /*
+    |--------------------------------------------------------------------------
+    | FOTO PENDAFTAR
+    |--------------------------------------------------------------------------
+    */
+
+    $fotoSrc = null;
+
+    if (!empty($fotoPath)) {
+        if (filter_var($fotoPath, FILTER_VALIDATE_URL)) {
+            $fotoSrc = $fotoPath;
+        } elseif (file_exists($fotoPath)) {
+            $fotoSrc = $ambilGambar($fotoPath);
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | DATA PENDAFTAR
+    |--------------------------------------------------------------------------
+    */
 
     $nikDigits = str_split(
         preg_replace('/\D/', '', (string) $pencariKerja->nik)
@@ -370,18 +528,24 @@
 
     $pendidikanData = $pencariKerja->pendidikan;
     $keahlianData = $pencariKerja->keahlian;
+    $laporanData = $pencariKerja->laporanAki;
+
+    $tanggalLahir = $pencariKerja->tanggallahir
+        ? \Carbon\Carbon::parse($pencariKerja->tanggallahir)->format('d-m-Y')
+        : '-';
 @endphp
 
-<!-- =========================
-     HALAMAN DEPAN
-========================= -->
 
-<div class="halaman">
+<!-- =====================================================
+     HALAMAN 1 - BAGIAN DEPAN
+===================================================== -->
+
+<div class="halaman halaman-depan">
 
     <table class="layout-depan">
         <tr>
 
-            <!-- KETENTUAN -->
+            <!-- KETENTUAN DI SEBELAH KIRI -->
 
             <td class="kolom-ketentuan">
 
@@ -393,32 +557,32 @@
 
                     <div class="isi-ketentuan">
 
-                        <div>
+                        <p>
                             <strong>1.</strong>
                             Berlaku Nasional.
-                        </div>
+                        </p>
 
-                        <div>
+                        <p>
                             <strong>2.</strong>
                             Bila ada perubahan data/keterangan lainnya
                             atau telah mendapat pekerjaan harap segera melapor.
-                        </div>
+                        </p>
 
-                        <div>
+                        <p>
                             <strong>3.</strong>
                             Apabila pencari kerja yang bersangkutan telah
                             diterima bekerja maka instansi/perusahaan yang
                             menerima agar mengembalikan AK/I ini kepada
                             Dinas Tenaga Kerja dan Transmigrasi Kabupaten
                             Aceh Tamiang.
-                        </div>
+                        </p>
 
-                        <div>
+                        <p>
                             <strong>4.</strong>
                             Kartu ini berlaku selama 2 tahun dengan
                             keharusan melapor setiap 6 bulan sekali bagi
                             pencari kerja yang belum mendapat pekerjaan.
-                        </div>
+                        </p>
 
                     </div>
 
@@ -426,32 +590,47 @@
 
             </td>
 
-            <!-- IDENTITAS -->
+
+            <!-- IDENTITAS DI SEBELAH KANAN -->
 
             <td class="kolom-identitas">
+
+                <!-- KOP PEMERINTAH KABUPATEN -->
 
                 <table class="kop">
                     <tr>
 
-                        <td class="logo">
+                        <td class="kolom-logo">
 
-                            @if(file_exists($logoPath))
-                                <img src="{{ $logoPath }}">
+                            @if($logoSrc)
+                                <img
+                                    src="{{ $logoSrc }}"
+                                    class="logo-instansi"
+                                    alt="Lambang Kabupaten Aceh Tamiang"
+                                >
                             @else
-                                <strong>LOGO</strong>
+                                <strong>LOGO TIDAK DITEMUKAN</strong>
                             @endif
 
                         </td>
 
                         <td class="nama-instansi">
 
-                            PEMERINTAH KABUPATEN ACEH TAMIANG
-                            <br>
-                            DINAS TENAGA KERJA DAN TRANSMIGRASI
+                            <div class="pemerintah">
+                                PEMERINTAH KABUPATEN ACEH TAMIANG
+                            </div>
+
+                            <div class="dinas">
+                                DINAS TENAGA KERJA DAN TRANSMIGRASI
+                            </div>
+
+                            <div class="alamat-instansi">
+                                Komplek Perkantoran Pemkab. Aceh Tamiang Kec. Karang Baru
+                            </div>
 
                         </td>
 
-                        <td width="65">
+                        <td class="kolom-label-aki">
                             <div class="label-aki">
                                 KARTU AK/I
                             </div>
@@ -460,9 +639,15 @@
                     </tr>
                 </table>
 
+
+                <!-- JUDUL KARTU -->
+
                 <div class="judul-kartu">
                     KARTU TANDA BUKTI PENDAFTARAN PENCARI KERJA
                 </div>
+
+
+                <!-- NOMOR PENDAFTARAN -->
 
                 <div class="judul-kecil">
                     No. Pendaftaran Pencari Kerja
@@ -472,8 +657,11 @@
                     {{ $pencariKerja->nomorpendaftaran }}
                 </div>
 
+
+                <!-- NIK -->
+
                 <div class="judul-kecil">
-                    No Induk Kependudukan
+                    No. Induk Kependudukan
                 </div>
 
                 <table class="nik">
@@ -484,18 +672,27 @@
                     </tr>
                 </table>
 
+
+                <!-- FOTO DAN IDENTITAS -->
+
                 <table class="identitas">
                     <tr>
 
                         <td class="kolom-foto">
 
-                            <div class="foto">
+                            <div class="bingkai-foto">
 
-                                @if($fotoPath && file_exists($fotoPath))
-                                    <img src="{{ $fotoPath }}">
+                                @if($fotoSrc)
+                                    <img
+                                        src="{{ $fotoSrc }}"
+                                        alt="Foto Pencari Kerja"
+                                    >
                                 @else
-                                    <br><br>
-                                    PAS FOTO
+                                    <div style="padding-top: 35px;">
+                                        PAS FOTO
+                                        <br>
+                                        3 X 4
+                                    </div>
                                 @endif
 
                             </div>
@@ -506,55 +703,56 @@
 
                         </td>
 
+
                         <td class="kolom-data">
 
                             <table class="baris-data">
 
                                 <tr>
-                                    <td class="label">Nama Lengkap</td>
+                                    <td class="label-data">Nama Lengkap</td>
                                     <td class="titik-dua">:</td>
-                                    <td class="nilai">
+                                    <td class="nilai-data">
                                         {{ $pencariKerja->namalengkap }}
                                     </td>
                                 </tr>
 
                                 <tr>
-                                    <td class="label">Tempat/Tgl Lahir</td>
+                                    <td class="label-data">Tempat/Tgl Lahir</td>
                                     <td class="titik-dua">:</td>
-                                    <td class="nilai">
+                                    <td class="nilai-data">
                                         {{ $pencariKerja->tempatlahir }},
-                                        {{ $pencariKerja->tanggallahir?->format('d-m-Y') }}
+                                        {{ $tanggalLahir }}
                                     </td>
                                 </tr>
 
                                 <tr>
-                                    <td class="label">Jenis Kelamin</td>
+                                    <td class="label-data">Jenis Kelamin</td>
                                     <td class="titik-dua">:</td>
-                                    <td class="nilai">
+                                    <td class="nilai-data">
                                         {{ $pencariKerja->jeniskelamin }}
                                     </td>
                                 </tr>
 
                                 <tr>
-                                    <td class="label">Status</td>
+                                    <td class="label-data">Status</td>
                                     <td class="titik-dua">:</td>
-                                    <td class="nilai">
+                                    <td class="nilai-data">
                                         {{ $pencariKerja->statusperkawinan }}
                                     </td>
                                 </tr>
 
                                 <tr>
-                                    <td class="label">Agama</td>
+                                    <td class="label-data">Agama</td>
                                     <td class="titik-dua">:</td>
-                                    <td class="nilai">
+                                    <td class="nilai-data">
                                         {{ $pencariKerja->agama }}
                                     </td>
                                 </tr>
 
                                 <tr>
-                                    <td class="label">Alamat</td>
+                                    <td class="label-data">Alamat</td>
                                     <td class="titik-dua">:</td>
-                                    <td class="nilai">
+                                    <td class="nilai-data">
                                         {{ $alamatLengkap }}
                                     </td>
                                 </tr>
@@ -573,9 +771,10 @@
 
 </div>
 
-<!-- =========================
-     HALAMAN BELAKANG
-========================= -->
+
+<!-- =====================================================
+     HALAMAN 2 - BAGIAN BELAKANG
+===================================================== -->
 
 <div class="halaman halaman-belakang">
 
@@ -588,10 +787,11 @@
         {{ $pencariKerja->nomorpendaftaran }}
     </div>
 
+
     <table class="layout-belakang">
         <tr>
 
-            <!-- LAPORAN -->
+            <!-- KOLOM KIRI: LAPORAN -->
 
             <td class="belakang-kiri">
 
@@ -599,13 +799,19 @@
                     A. LAPORAN PENCARI KERJA
                 </div>
 
-                <table class="tabel laporan">
+                <table class="tabel-laporan">
 
                     <thead>
                         <tr>
-                            <th width="25%">LAPORAN</th>
-                            <th width="35%">TGL - BULAN - TAHUN</th>
-                            <th width="40%">
+                            <th style="width: 25%;">
+                                LAPORAN
+                            </th>
+
+                            <th style="width: 32%;">
+                                TGL - BULAN - TAHUN
+                            </th>
+
+                            <th style="width: 43%;">
                                 Tanda Tangan Pengantar Kerja Petugas Pendaftar
                                 (Cantumkan NIP)
                             </th>
@@ -617,9 +823,7 @@
                         @for($i = 1; $i <= 3; $i++)
 
                             @php
-                                $laporan = $pencariKerja->laporanAki
-                                    ->values()
-                                    ->get($i - 1);
+                                $laporan = $laporanData->values()->get($i - 1);
                             @endphp
 
                             <tr>
@@ -629,17 +833,17 @@
                                 </td>
 
                                 <td class="tengah">
-                                    {{ $laporan?->tanggal?->format('d-m-Y') }}
+                                    @if($laporan && $laporan->tanggal)
+                                        {{ \Carbon\Carbon::parse($laporan->tanggal)->format('d-m-Y') }}
+                                    @endif
                                 </td>
 
                                 <td>
-                                    {{ $laporan?->namapetugas }}
+                                    {{ $laporan?->namapetugas ?? '' }}
 
                                     @if($laporan?->nippetugas)
                                         <br>
-                                        <span class="catatan">
-                                            NIP. {{ $laporan->nippetugas }}
-                                        </span>
+                                        NIP. {{ $laporan->nippetugas }}
                                     @endif
                                 </td>
 
@@ -650,6 +854,9 @@
                     </tbody>
 
                 </table>
+
+
+                <!-- KOTAK DITERIMA DI -->
 
                 <div class="kotak-terbit">
 
@@ -665,7 +872,8 @@
 
             </td>
 
-            <!-- PENDIDIKAN DAN KETERAMPILAN -->
+
+            <!-- KOLOM KANAN: PENDIDIKAN, KETERAMPILAN & TANDA TANGAN -->
 
             <td class="belakang-kanan">
 
@@ -673,14 +881,14 @@
                     B. PENDIDIKAN FORMAL
                 </div>
 
-                <table class="tabel pendidikan">
+                <table class="tabel-pendidikan">
 
                     <thead>
                         <tr>
-                            <th width="8%">No.</th>
-                            <th width="27%">Pendidikan</th>
-                            <th width="40%">Nama Sekolah</th>
-                            <th width="25%">Tahun</th>
+                            <th style="width: 8%;">No.</th>
+                            <th style="width: 25%;">Pendidikan</th>
+                            <th style="width: 42%;">Nama Sekolah</th>
+                            <th style="width: 25%;">Tahun</th>
                         </tr>
                     </thead>
 
@@ -699,13 +907,13 @@
                                 </td>
 
                                 <td>
-                                    {{ $pendidikan->namasekolah }}
+                                    {{ $pendidikan->namasekolah ?? '-' }}
                                 </td>
 
                                 <td class="tengah">
-                                    {{ $pendidikan->tahunmasuk }}
+                                    {{ $pendidikan->tahunmasuk ?? '' }}
                                     -
-                                    {{ $pendidikan->tahunlulus }}
+                                    {{ $pendidikan->tahunlulus ?? '' }}
                                 </td>
 
                             </tr>
@@ -724,16 +932,17 @@
 
                 </table>
 
+
                 <div class="subjudul">
                     C. KETERAMPILAN
                 </div>
 
-                <table class="tabel keterampilan">
+                <table class="tabel-keterampilan">
 
                     <thead>
                         <tr>
-                            <th width="9%">No.</th>
-                            <th width="91%">Jenis Keterampilan</th>
+                            <th style="width: 10%;">No.</th>
+                            <th style="width: 90%;">Jenis Keterampilan</th>
                         </tr>
                     </thead>
 
@@ -752,7 +961,9 @@
                                 </td>
 
                                 <td>
-                                    {{ $keahlian?->keahlian?->nama ?? $keahlian?->namakeahlian ?? '' }}
+                                    {{ $keahlian?->keahlian?->nama
+                                        ?? $keahlian?->namakeahlian
+                                        ?? '' }}
 
                                     @if($keahlian?->keterangan)
                                         ({{ $keahlian->keterangan }})
@@ -767,76 +978,67 @@
 
                 </table>
 
+
+                <!-- TANDA TANGAN PEJABAT DI SEBELAH KANAN BAWAH (TANPA KOTAK) -->
+
+                <table class="ttd-box">
+                    <tr>
+
+                        <td>
+
+                            <div class="jabatan">
+                                KEPALA BIDANG PELATIHAN
+                                <br>
+                                DAN PRODUKTIVITAS TENAGA KERJA
+                            </div>
+
+                            <div class="gambar-ttd">
+                                @if($ttdRosnifah)
+                                    <img src="{{ $ttdRosnifah }}" alt="Tanda tangan Rosnifah">
+                                @endif
+                            </div>
+
+                            <div class="nama-ttd">
+                                ROSNIFAH, SKM. M.Kes
+                            </div>
+
+                            <div class="nip">
+                                NIP. 19701012 199203 2 004
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="jabatan">
+                                PENGANTAR KERJA / PETUGAS
+                                <br>
+                                ANTAR KERJA
+                            </div>
+
+                            <div class="gambar-ttd">
+                                @if($ttdRita)
+                                    <img src="{{ $ttdRita }}" alt="Tanda tangan Rita">
+                                @endif
+                            </div>
+
+                            <div class="nama-ttd">
+                                RITA DAMAYANTI, SE, M.AP
+                            </div>
+
+                            <div class="nip">
+                                NIP. 19790329 200701 2 014
+                            </div>
+
+                        </td>
+
+                    </tr>
+                </table>
             </td>
 
         </tr>
     </table>
-
-    <!-- TANDA TANGAN PEJABAT -->
-
-    <table class="ttd">
-
-        <tr>
-
-            <td>
-
-                <div class="jabatan">
-                    KEPALA BIDANG PELATIHAN
-                    <br>
-                    DAN PRODUKTIVITAS TENAGA KERJA
-                </div>
-
-                <div class="gambar-ttd">
-
-                    @if(file_exists($ttdRosnifah))
-                        <img src="{{ $ttdRosnifah }}">
-                    @endif
-
-                </div>
-
-                <div class="nama-ttd">
-                    ROSNIFAH, SKM. M.Kes
-                </div>
-
-                <div class="nip">
-                    NIP. 19701012 199203 2 004
-                </div>
-
-            </td>
-
-            <td>
-
-                <div class="jabatan">
-                    PENGANTAR KERJA / PETUGAS
-                    <br>
-                    ANTAR KERJA
-                </div>
-
-                <div class="gambar-ttd">
-
-                    @if(file_exists($ttdRita))
-                        <img src="{{ $ttdRita }}">
-                    @endif
-
-                </div>
-
-                <div class="nama-ttd">
-                    RITA DAMAYANTI, SE, M.AP
-                </div>
-
-                <div class="nip">
-                    NIP. 19790329 200701 2 014
-                </div>
-
-            </td>
-
-        </tr>
-
-    </table>
-
-    <div class="catatan">
-        Tanda tangan dan stempel diisi oleh pejabat yang berwenang.
-    </div>
 
 </div>
 
